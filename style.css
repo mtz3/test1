@@ -524,7 +524,7 @@ img {
     filter: grayscale(25%);
     transform: scale(1.03);
     transition: transform 1.2s cubic-bezier(.2,.7,.2,1);
-    z-index: -2;
+    z-index: 0;
 }
 
 .approach-visual:hover .approach-image {
@@ -546,7 +546,7 @@ img {
             rgba(0,0,0,.55),
             transparent 65%
         );
-    z-index: -1;
+    z-index: 1;
 }
 
 .approach-image-content {
@@ -1464,4 +1464,139 @@ img {
 
 a:hover .icon-arrow {
     transform: translate(3px, -3px);
+}
+/* =========================================
+   HERO — CLEAN, CENTRED LAYOUT
+========================================= */
+
+/* Remove unwanted decorative orange bars */
+.hero-content::before,
+.hero-content::after,
+.hero h1::before,
+.hero h1::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* Centre the hero content */
+.hero {
+    justify-content: center;
+}
+
+.hero-content {
+    width: min(900px, 86%);
+    margin: 70px auto 0;
+    text-align: center;
+}
+
+.hero h1 {
+    text-align: center;
+}
+
+/* Centre supporting text and scroll button */
+.hero-bottom {
+    margin: 35px auto 0;
+    justify-content: center;
+    gap: 35px;
+}
+
+.hero-bottom p {
+    text-align: left;
+}
+
+/* Mobile adjustments */
+@media (max-width: 800px) {
+    .hero-content {
+        width: 90%;
+        margin: 35px auto 0;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: clamp(43px, 11vw, 68px);
+        letter-spacing: -3px;
+        line-height: 1;
+    }
+
+    .hero-bottom {
+        justify-content: center;
+        gap: 20px;
+        margin-top: 28px;
+    }
+
+    .hero-bottom p {
+        text-align: left;
+        font-size: 11px;
+    }
+}
+/* =========================================
+   FIX ABOUT SECTION DECORATIVE RECTANGLES
+========================================= */
+
+/* Remove misplaced decorative shapes */
+.intro::before,
+.intro::after,
+.intro .section-kicker::before,
+.intro .section-kicker::after,
+.intro-copy::before,
+.intro-copy::after,
+.intro-copy .eyebrow::before,
+.intro-copy .eyebrow::after,
+.intro .text-link::before,
+.intro .text-link::after {
+    content: none !important;
+    display: none !important;
+}
+
+/* Prevent unwanted background blocks */
+.intro,
+.intro .section-kicker,
+.intro-copy,
+.intro-copy .eyebrow,
+.intro .text-link {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Keep the link above other elements */
+.intro .text-link {
+    position: relative;
+    z-index: 5;
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    cursor: pointer;
+}
+
+/* Remove accidental overlay layers */
+.intro .text-link > * {
+    pointer-events: none;
+}
+/* FIX: CENTER THE ORANGE CONTACT SECTION */
+
+.contact {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    justify-items: center;
+    text-align: center;
+}
+
+.contact-main {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.contact-side {
+    width: 100%;
+    align-self: center;
+    text-align: center;
+    padding: 35px 0 0;
+}
+
+.contact-side p {
+    max-width: none;
+    margin: 0 auto;
 }
