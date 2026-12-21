@@ -1414,4 +1414,25 @@ img {
 .contact-main .contact-email {
     align-self: center;
     margin-top: 5px;
+}/* REMOVE CUSTOM CURSOR / POINTER EFFECTS ON MOBILE */
+@media (hover: none), (pointer: coarse) {
+    *,
+    *::before,
+    *::after {
+        cursor: auto !important;
+    }
+
+    .custom-cursor,
+    .cursor,
+    .cursor-follower,
+    .cursor-dot,
+    .cursor-outline,
+    .mouse-follower,
+    .pointer,
+    .emoji-cursor {
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+    }
 }
