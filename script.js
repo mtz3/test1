@@ -1,39 +1,57 @@
 
-/* =====================================================
-   SURLA SPORTS MANAGEMENT
-   Cinematic Animation Engine
-===================================================== */
-
 document.addEventListener("DOMContentLoaded", () => {
 
-    // ================================================
-    // CHECK ANIMATION LIBRARIES
-    // ================================================
+    // FOOTER YEAR
+    const year = document.getElementById("year");
 
-    if (typeof gsap === "undefined" || typeof ScrollTrigger === "undefined") {
-        console.error("GSAP or ScrollTrigger could not be loaded.");
+    if (year) {
+        year.textContent = new Date().getFullYear();
+    }
+
+    // MOBILE NAVIGATION
+    const menuToggle = document.querySelector(".menu-toggle");
+    const mainNav = document.querySelector(".main-nav");
+
+    if (menuToggle && mainNav) {
+        menuToggle.addEventListener("click", () => {
+            const isOpen = mainNav.classList.toggle("open");
+
+            menuToggle.setAttribute("aria-expanded", String(isOpen));
+            menuToggle.setAttribute(
+                "aria-label",
+                isOpen ? "Close navigation" : "Open navigation"
+            );
+        });
+
+        mainNav.querySelectorAll("a").forEach((link) => {
+            link.addEventListener("click", () => {
+                mainNav.classList.remove("open");
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.setAttribute("aria-label", "Open navigation");
+            });
+        });
+    }
+
+    // ACCESSIBILITY: RESPECT REDUCED MOTION
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    // CHECK ANIMATION LIBRARIES
+    if (
+        typeof gsap === "undefined" ||
+        typeof ScrollTrigger === "undefined" ||
+        reducedMotion
+    ) {
         return;
     }
 
     gsap.registerPlugin(ScrollTrigger);
 
-    const reducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    if (reducedMotion) {
-        ScrollTrigger.refresh();
-        return;
-    }
-
-    // ================================================
     // SMOOTH SCROLL — LENIS
-    // ================================================
-
     let lenis = null;
 
     if (typeof Lenis !== "undefined") {
-
         lenis = new Lenis({
             duration: 1.15,
             smoothWheel: true,
@@ -51,20 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
         gsap.ticker.lagSmoothing(0);
     }
 
-    // ================================================
-    // FOOTER YEAR
-    // ================================================
-
-    const year = document.getElementById("year");
-
-    if (year) {
-        year.textContent = new Date().getFullYear();
-    }
-
-    // ================================================
     // HERO INTRO
-    // ================================================
-
     const heroTimeline = gsap.timeline({
         defaults: {
             ease: "power4.out"
@@ -77,17 +82,12 @@ document.addEventListener("DOMContentLoaded", () => {
             duration: 2.2,
             ease: "power2.out"
         })
-        .from(".hero-content .eyebrow", {
-            opacity: 0,
-            y: 25,
-            duration: 0.8
-        }, "-=1.5")
         .from(".hero h1", {
             opacity: 0,
             y: 90,
             duration: 1.2,
             clipPath: "inset(0 0 100% 0)"
-        }, "-=0.5")
+        }, "-=1.5")
         .from(".hero-bottom", {
             opacity: 0,
             y: 35,
@@ -98,12 +98,8 @@ document.addEventListener("DOMContentLoaded", () => {
             duration: 0.8
         }, "-=0.5");
 
-    // ================================================
     // HERO PARALLAX
-    // ================================================
-
     if (document.querySelector(".hero-image")) {
-
         gsap.to(".hero-image", {
             yPercent: 18,
             ease: "none",
@@ -114,19 +110,14 @@ document.addEventListener("DOMContentLoaded", () => {
                 scrub: 1
             }
         });
-
     }
 
-    // ================================================
     // GENERAL REVEAL ANIMATIONS
-    // ================================================
-
     const revealElements = gsap.utils.toArray(
         ".section-kicker, .intro-copy, .section-heading, .contact-main"
     );
 
     revealElements.forEach((element) => {
-
         gsap.from(element, {
             opacity: 0,
             y: 55,
@@ -138,15 +129,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 toggleActions: "play none none reverse"
             }
         });
-
     });
 
-    // ================================================
     // ABOUT SECTION
-    // ================================================
-
     if (document.querySelector(".intro-stat")) {
-
         gsap.from(".intro-stat", {
             opacity: 0,
             scale: 0.8,
@@ -158,15 +144,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 start: "top 75%"
             }
         });
-
     }
 
-    // ================================================
-    // SERVICES — STAGGERED REVEAL
-    // ================================================
-
+    // SERVICES
     if (document.querySelector(".service-list")) {
-
         gsap.from(".service-item", {
             opacity: 0,
             x: 65,
@@ -178,15 +159,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 start: "top 80%"
             }
         });
-
     }
 
-    // ================================================
-    // APPROACH — HEADING ANIMATION
-    // ================================================
-
+    // APPROACH HEADING
     if (document.querySelector(".approach-top")) {
-
         gsap.from(".approach-top", {
             opacity: 0,
             y: 55,
@@ -197,19 +173,13 @@ document.addEventListener("DOMContentLoaded", () => {
                 start: "top 85%"
             }
         });
-
     }
 
-    // ================================================
-    // APPROACH — CINEMATIC IMAGE
-    // ================================================
-
+    // APPROACH IMAGE
     if (document.querySelector(".approach-image")) {
-
-        gsap.fromTo(".approach-image",
-            {
-                scale: 1.15
-            },
+        gsap.fromTo(
+            ".approach-image",
+            { scale: 1.15 },
             {
                 scale: 1,
                 ease: "none",
@@ -221,39 +191,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
             }
         );
-
     }
 
-    // ================================================
-    // APPROACH — SURLA LOGO REVEAL
-    // TOP TO BOTTOM, CONTROLLED BY SCROLL
-    // ================================================
-
-    const logoReveal = document.querySelector(
-        ".approach-logo-reveal"
-    );
-
-    if (logoReveal) {
-
-        gsap.to(logoReveal, {
-            clipPath: "inset(0% 0% 0% 0%)",
-            ease: "none",
-            scrollTrigger: {
-                trigger: ".approach-visual",
-                start: "top 75%",
-                end: "center 35%",
-                scrub: 1
-            }
-        });
-
-    }
-
-    // ================================================
-    // APPROACH — PILLARS
-    // ================================================
-
+    // APPROACH PILLARS
     if (document.querySelector(".approach-pillars")) {
-
         gsap.from(".approach-pillar", {
             opacity: 0,
             y: 55,
@@ -265,15 +206,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 start: "top 85%"
             }
         });
-
     }
 
-    // ================================================
     // CONTACT SECTION
-    // ================================================
-
     if (document.querySelector(".contact h2")) {
-
         gsap.from(".contact h2", {
             opacity: 0,
             y: 70,
@@ -296,13 +232,9 @@ document.addEventListener("DOMContentLoaded", () => {
                 start: "top 65%"
             }
         });
-
     }
 
-    // ================================================
     // SCROLL PROGRESS BAR
-    // ================================================
-
     const progressBar = document.createElement("div");
 
     progressBar.style.cssText = `
@@ -331,45 +263,10 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // ================================================
-    // MOBILE NAVIGATION
-    // ================================================
-
-    const menuToggle = document.querySelector(".menu-toggle");
-    const mainNav = document.querySelector(".main-nav");
-
-    if (menuToggle && mainNav) {
-
-        menuToggle.addEventListener("click", () => {
-
-            const isOpen = mainNav.classList.toggle("open");
-
-            menuToggle.setAttribute(
-                "aria-expanded",
-                String(isOpen)
-            );
-
-        });
-
-        mainNav.querySelectorAll("a").forEach((link) => {
-
-            link.addEventListener("click", () => {
-                mainNav.classList.remove("open");
-                menuToggle.setAttribute("aria-expanded", "false");
-            });
-
-        });
-
-    }
-
-    // ================================================
     // REFRESH SCROLL TRIGGERS
-    // ================================================
-
     window.addEventListener("load", () => {
         ScrollTrigger.refresh();
     });
 
-    console.log("SURLA — Cinematic animation engine loaded.");
-
+    console.log("SURLA — Animation engine loaded.");
 });

@@ -35,6 +35,21 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
+/* STANDARD CURSOR — NO CUSTOM EMOJI */
+
+html,
+body {
+    cursor: auto !important;
+}
+
+a,
+button,
+[role="button"],
+input[type="submit"],
+select {
+    cursor: pointer;
+}
+
 a {
     color: inherit;
     text-decoration: none;
@@ -458,7 +473,7 @@ img {
     padding-bottom: 7px;
 }
 
-/* LARGE IMAGE */
+/* LARGE ARENA IMAGE */
 
 .approach-visual {
     position: relative;
@@ -471,17 +486,25 @@ img {
 .approach-image {
     position: absolute;
     inset: 0;
-    background-image: url("images/hero-basketball.jpg");
+    background-color: #171717;
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(0,0,0,.58),
+            rgba(0,0,0,.12)
+        ),
+        url("images/approach-arena.webp");
     background-size: cover;
-    background-position: center 55%;
-    filter: grayscale(35%);
+    background-position: center center;
+    background-repeat: no-repeat;
+    filter: grayscale(25%);
     transform: scale(1.03);
     transition: transform 1.2s cubic-bezier(.2,.7,.2,1);
     z-index: -2;
 }
 
 .approach-visual:hover .approach-image {
-    transform: scale(1.09);
+    transform: scale(1.07);
 }
 
 .approach-image-shade {
@@ -504,6 +527,7 @@ img {
 
 .approach-image-content {
     position: absolute;
+    z-index: 2;
     left: 7%;
     bottom: 11%;
     max-width: 550px;
@@ -735,7 +759,6 @@ img {
     .approach-visual {
         height: 480px;
     }
-
 }
 
 /* ================= MOBILE ================= */
@@ -880,7 +903,6 @@ img {
         order: 3;
         width: 100%;
     }
-
 }
 
 /* ================= SMALL MOBILE ================= */
@@ -927,7 +949,6 @@ img {
     .site-footer > span {
         width: 100%;
     }
-
 }
 
 /* ================= ACCESSIBILITY ================= */
@@ -940,40 +961,6 @@ img {
         scroll-behavior: auto !important;
         transition-duration: .01ms !important;
     }
-
-}
-/* SCROLL-REVEALED SURLA LOGO */
-
-.approach-logo-reveal {
-    position: absolute;
-    top: 50%;
-    right: 9%;
-    width: min(34%, 380px);
-    aspect-ratio: 1;
-    transform: translateY(-50%);
-    z-index: 1;
-    pointer-events: none;
-    clip-path: inset(0 0 100% 0);
-    opacity: 1;
-}
-
-.approach-logo-reveal img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    filter: drop-shadow(0 0 35px rgba(255,90,31,.18));
-}
-
-.approach-image-content {
-    z-index: 2;
-}
-
-@media (max-width: 800px) {
-    .approach-logo-reveal {
-        width: 48%;
-        right: 5%;
-        top: 25%;
-    }
 }
 
 /* =====================================================
@@ -982,7 +969,9 @@ img {
 ===================================================== */
 
 @media (max-width: 800px) {
-    html, body {
+
+    html,
+    body {
         width: 100%;
         overflow-x: hidden;
     }
@@ -1225,12 +1214,6 @@ img {
         font-size: 8px;
     }
 
-    .approach-logo-reveal {
-        width: 38%;
-        right: 5%;
-        top: 24%;
-    }
-
     .approach-pillars {
         grid-template-columns: 1fr;
         gap: 0;
@@ -1317,6 +1300,7 @@ img {
 }
 
 @media (max-width: 520px) {
+
     .hero {
         min-height: 590px;
         height: 86svh;
@@ -1359,8 +1343,20 @@ img {
         height: 350px;
     }
 
+    .approach-image {
+        background-position: 58% center;
+    }
+
+    .approach-image-content {
+        bottom: 10%;
+    }
+
     .approach-image-content h3 {
         font-size: 37px;
+    }
+
+    .approach-image-content p {
+        font-size: 11px;
     }
 
     .contact {
@@ -1378,6 +1374,7 @@ img {
 }
 
 @media (max-width: 380px) {
+
     .brand-name {
         font-size: 8px;
         letter-spacing: .45px;
@@ -1405,4 +1402,16 @@ img {
     .approach-visual {
         height: 320px;
     }
+}
+/* Center the contact link */
+.contact-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.contact-main .contact-email {
+    align-self: center;
+    margin-top: 5px;
 }
