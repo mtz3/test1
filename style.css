@@ -471,7 +471,7 @@ img {
 .approach-image {
     position: absolute;
     inset: 0;
-    background-image: url("images/hero-basketball.png");
+    background-image: url("images/hero-basketball.jpg");
     background-size: cover;
     background-position: center 55%;
     filter: grayscale(35%);
@@ -973,5 +973,436 @@ img {
         width: 48%;
         right: 5%;
         top: 25%;
+    }
+}
+
+/* =====================================================
+   SURLA — REFINED RESPONSIVE LAYOUT
+   Mobile-only refinements. Desktop layout is preserved.
+===================================================== */
+
+@media (max-width: 800px) {
+    html, body {
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    .site-header {
+        height: 70px;
+        padding: 0 5%;
+    }
+
+    .site-header .brand {
+        gap: 9px;
+        min-width: 0;
+    }
+
+    .site-header .brand-logo {
+        width: 34px;
+        height: 34px;
+    }
+
+    .brand-name {
+        font-size: 9px;
+        letter-spacing: .75px;
+    }
+
+    .menu-toggle {
+        padding: 10px 0 10px 10px;
+    }
+
+    .main-nav {
+        top: 69px;
+        padding: 24px 6% 28px;
+        gap: 0;
+        border-top: 1px solid rgba(255,255,255,.08);
+    }
+
+    .main-nav a {
+        width: 100%;
+        padding: 15px 0;
+        font-size: 11px;
+        letter-spacing: 1.6px;
+        border-bottom: 1px solid rgba(255,255,255,.09);
+    }
+
+    .main-nav .nav-contact {
+        width: auto;
+        margin-top: 15px;
+        padding: 13px 16px;
+        border: 1px solid var(--line);
+    }
+
+    .hero {
+        height: 88svh;
+        min-height: 610px;
+        max-height: 820px;
+    }
+
+    .hero-image {
+        background-position: 63% center;
+        opacity: .58;
+    }
+
+    .hero-shade {
+        background:
+            linear-gradient(90deg, rgba(0,0,0,.88), rgba(0,0,0,.42)),
+            linear-gradient(0deg, #101010 0%, transparent 58%);
+    }
+
+    .hero-content {
+        width: 88%;
+        margin: 55px 0 0 7%;
+    }
+
+    .hero-content .eyebrow {
+        font-size: 9px;
+        letter-spacing: 1.7px;
+    }
+
+    .hero h1 {
+        font-size: clamp(48px, 12.2vw, 78px);
+        line-height: .98;
+        letter-spacing: -3.5px;
+        margin: 25px 0 22px;
+        max-width: 100%;
+        overflow-wrap: normal;
+    }
+
+    .hero-bottom {
+        width: 100%;
+        margin-top: 30px;
+        gap: 18px;
+        align-items: center;
+    }
+
+    .hero-bottom p {
+        max-width: 245px;
+        font-size: 12px;
+        line-height: 1.75;
+    }
+
+    .circle-link {
+        width: 42px;
+        height: 42px;
+        flex: 0 0 42px;
+    }
+
+    .hero-index {
+        right: 7%;
+        bottom: 28px;
+        font-size: 10px;
+    }
+
+    .section-pad {
+        padding: 76px 7%;
+    }
+
+    .section-kicker,
+    .eyebrow {
+        font-size: 9px;
+        letter-spacing: 1.7px;
+    }
+
+    .section-pad h2 {
+        font-size: clamp(38px, 9.5vw, 60px);
+        line-height: 1.02;
+        letter-spacing: -2.5px;
+        margin: 18px 0;
+    }
+
+    .intro {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .intro-copy .body-copy {
+        margin: 22px 0 18px;
+        font-size: 13px;
+        line-height: 1.85;
+    }
+
+    .text-link {
+        margin-top: 8px;
+        font-size: 9px;
+    }
+
+    .services {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .section-heading h2 {
+        margin-top: 18px;
+    }
+
+    .section-heading .body-copy {
+        max-width: 330px;
+        margin-top: 16px;
+        font-size: 13px;
+    }
+
+    .service-list {
+        padding-top: 0;
+    }
+
+    .service-item {
+        grid-template-columns: 26px minmax(0, 1fr) 16px;
+        gap: 13px;
+        padding: 21px 0;
+    }
+
+    .service-item h3 {
+        font-size: 12px;
+        line-height: 1.4;
+        letter-spacing: .35px;
+        margin-bottom: 6px;
+    }
+
+    .service-item p {
+        font-size: 11px;
+        line-height: 1.7;
+    }
+
+    .approach {
+        padding: 78px 7%;
+    }
+
+    .approach-top {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        margin-bottom: 32px;
+    }
+
+    .approach-top h2 {
+        font-size: clamp(40px, 10vw, 62px);
+        line-height: .98;
+        letter-spacing: -3px;
+        margin-top: 18px;
+    }
+
+    .approach-intro {
+        max-width: 430px;
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .approach-visual {
+        height: clamp(300px, 92vw, 430px);
+    }
+
+    .approach-image {
+        background-position: 58% center;
+    }
+
+    .approach-image-content {
+        left: 7%;
+        right: 7%;
+        bottom: 9%;
+    }
+
+    .approach-image-content > span {
+        font-size: 9px;
+        letter-spacing: 1.6px;
+    }
+
+    .approach-image-content h3 {
+        font-size: clamp(36px, 9vw, 54px);
+        line-height: 1;
+        letter-spacing: -2px;
+        margin: 17px 0 12px;
+    }
+
+    .approach-image-content p {
+        max-width: 290px;
+        font-size: 11px;
+        line-height: 1.7;
+    }
+
+    .approach-image-index {
+        right: 16px;
+        bottom: 16px;
+        font-size: 8px;
+    }
+
+    .approach-logo-reveal {
+        width: 38%;
+        right: 5%;
+        top: 24%;
+    }
+
+    .approach-pillars {
+        grid-template-columns: 1fr;
+        gap: 0;
+        margin-top: 42px;
+    }
+
+    .approach-pillar {
+        padding: 22px 0 25px;
+        border-top: 1px solid var(--line);
+    }
+
+    .approach-pillar > span {
+        font-size: 8px;
+        margin-bottom: 13px;
+    }
+
+    .approach-pillar h3 {
+        font-size: 19px;
+        margin-bottom: 9px;
+    }
+
+    .approach-pillar p {
+        max-width: 100%;
+        font-size: 11px;
+        line-height: 1.8;
+    }
+
+    .contact {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        padding-top: 70px;
+        padding-bottom: 70px;
+    }
+
+    .contact h2 {
+        font-size: clamp(43px, 11vw, 64px);
+        line-height: .98;
+        letter-spacing: -2.5px;
+        margin: 18px 0 24px;
+    }
+
+    .contact-email {
+        font-size: 10px;
+        padding-bottom: 10px;
+    }
+
+    .contact-side {
+        grid-column: auto;
+        padding-top: 0;
+    }
+
+    .contact-side p {
+        max-width: 290px;
+        font-size: 12px;
+    }
+
+    .outline-button {
+        padding: 13px 15px;
+    }
+
+    .site-footer {
+        padding: 28px 7%;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .site-footer .brand-logo {
+        width: 32px;
+        height: 32px;
+    }
+
+    .site-footer .brand-name {
+        font-size: 9px;
+    }
+
+    .site-footer p,
+    .site-footer > span {
+        width: 100%;
+        font-size: 8px;
+        line-height: 1.7;
+    }
+}
+
+@media (max-width: 520px) {
+    .hero {
+        min-height: 590px;
+        height: 86svh;
+    }
+
+    .hero-content {
+        margin-top: 35px;
+    }
+
+    .hero h1 {
+        font-size: clamp(45px, 11.8vw, 60px);
+        letter-spacing: -2.8px;
+        line-height: 1;
+    }
+
+    .hero-bottom p {
+        font-size: 11px;
+    }
+
+    .section-pad {
+        padding: 66px 7%;
+    }
+
+    .section-pad h2 {
+        font-size: clamp(36px, 9.3vw, 48px);
+        letter-spacing: -2px;
+    }
+
+    .approach {
+        padding-top: 68px;
+        padding-bottom: 68px;
+    }
+
+    .approach-top h2 {
+        font-size: clamp(38px, 9.5vw, 48px);
+        letter-spacing: -2.2px;
+    }
+
+    .approach-visual {
+        height: 350px;
+    }
+
+    .approach-image-content h3 {
+        font-size: 37px;
+    }
+
+    .contact {
+        padding-top: 62px;
+        padding-bottom: 62px;
+    }
+
+    .contact h2 {
+        font-size: 48px;
+    }
+
+    .site-footer {
+        gap: 12px;
+    }
+}
+
+@media (max-width: 380px) {
+    .brand-name {
+        font-size: 8px;
+        letter-spacing: .45px;
+    }
+
+    .hero h1 {
+        font-size: 44px;
+        letter-spacing: -2.5px;
+    }
+
+    .hero-bottom {
+        align-items: flex-end;
+    }
+
+    .circle-link {
+        width: 38px;
+        height: 38px;
+        flex-basis: 38px;
+    }
+
+    .section-pad h2 {
+        font-size: 35px;
+    }
+
+    .approach-visual {
+        height: 320px;
     }
 }
