@@ -35,7 +35,7 @@ body {
     -webkit-font-smoothing: antialiased;
 }
 
-/* STANDARD CURSOR — NO CUSTOM EMOJI */
+/* STANDARD CURSOR */
 
 html,
 body {
@@ -422,14 +422,38 @@ img {
     max-width: 390px;
 }
 
-.service-item > b {
-    font-weight: 400;
+/* SVG SERVICE ARROWS */
+
+.service-item > b.service-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
     color: var(--orange);
+    font-size: 0;
+    line-height: 1;
     transition: transform .3s ease;
 }
 
-.service-item:hover > b {
-    transform: translate(4px,-4px);
+.service-arrow svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: var(--orange);
+    stroke-width: 1.8;
+    stroke-linecap: square;
+    stroke-linejoin: miter;
+    overflow: visible;
+}
+
+.service-item:hover > b.service-arrow {
+    transform: translate(3px, -3px);
 }
 
 /* =====================================================
@@ -616,13 +640,20 @@ img {
     background: var(--orange);
     color: #111;
     display: grid;
-    grid-template-columns: 1fr 2.5fr 1fr;
+    grid-template-columns: 2fr 1fr;
     gap: 35px;
 }
 
 .contact .section-kicker,
 .contact .orange-text {
     color: #181818;
+}
+
+.contact-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
 }
 
 .contact h2 {
@@ -641,6 +672,11 @@ img {
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 1px;
+}
+
+.contact-main .contact-email {
+    align-self: center;
+    margin-top: 5px;
 }
 
 .contact-email span {
@@ -740,7 +776,7 @@ img {
     }
 
     .contact {
-        grid-template-columns: 1fr 2fr;
+        grid-template-columns: 1fr 1fr;
     }
 
     .contact-side {
@@ -1153,6 +1189,16 @@ img {
         line-height: 1.7;
     }
 
+    .service-item > b.service-arrow {
+        width: 18px;
+        height: 18px;
+    }
+
+    .service-arrow svg {
+        width: 16px;
+        height: 16px;
+    }
+
     .approach {
         padding: 78px 7%;
     }
@@ -1402,50 +1448,4 @@ img {
     .approach-visual {
         height: 320px;
     }
-}
-/* Center the contact link */
-.contact-main {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-}
-
-.contact-main .contact-email {
-    align-self: center;
-    margin-top: 5px;
-}/* REMOVE CUSTOM CURSOR / POINTER EFFECTS ON MOBILE */
-@media (hover: none), (pointer: coarse) {
-    *,
-    *::before,
-    *::after {
-        cursor: auto !important;
-    }
-
-    .custom-cursor,
-    .cursor,
-    .cursor-follower,
-    .cursor-dot,
-    .cursor-outline,
-    .mouse-follower,
-    .pointer,
-    .emoji-cursor {
-        display: none !important;
-        visibility: hidden !important;
-        opacity: 0 !important;
-        pointer-events: none !important;
-    }
-}
-/* SURLA SERVICE ARROWS — FORCE CLEAN TEXT STYLE */
-
-.service-item > b {
-    font-family: Arial, sans-serif;
-    font-size: 19px;
-    font-weight: 400;
-    color: #ff5a1f;
-    background: transparent;
-    border: none;
-    box-shadow: none;
-    line-height: 1;
-    -webkit-text-fill-color: #ff5a1f;
 }
