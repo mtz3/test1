@@ -1,4 +1,9 @@
 
+/* =====================================================
+   SURLA SPORTS MANAGEMENT
+   CONTACT PAGE
+===================================================== */
+
 :root {
     --bg: #080808;
     --orange: #ff5a1f;
@@ -22,6 +27,7 @@ body {
     color: var(--white);
     font-family: "DM Sans", sans-serif;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
 }
 
 a {
@@ -29,13 +35,14 @@ a {
     text-decoration: none;
 }
 
-button, input, select, textarea {
+button,
+input,
+select,
+textarea {
     font: inherit;
 }
 
-/* ================================================
-   HEADER — EXACT HOMEPAGE STYLING
-================================================ */
+/* ================= HEADER ================= */
 
 .site-header {
     height: 82px;
@@ -99,6 +106,9 @@ button, input, select, textarea {
 }
 
 .nav-contact {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     border: 1px solid var(--line);
     padding: 13px 17px;
     transition: background .3s ease, border-color .3s ease;
@@ -108,11 +118,6 @@ button, input, select, textarea {
     background: var(--orange);
     border-color: var(--orange);
     color: white !important;
-}
-
-.nav-contact span {
-    color: var(--orange);
-    margin-left: 9px;
 }
 
 .menu-toggle {
@@ -129,9 +134,31 @@ button, input, select, textarea {
     background: white;
 }
 
-/* ================================================
-   CONTACT BACKGROUND
-================================================ */
+/* ================= SVG ICONS ================= */
+
+/* All arrows and category symbols are vector graphics.
+   No emoji characters are used. */
+
+.icon-arrow {
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    flex: 0 0 15px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: square;
+    stroke-linejoin: miter;
+    vertical-align: middle;
+    transition: transform .3s ease;
+}
+
+a:hover .icon-arrow,
+button:hover .icon-arrow {
+    transform: translate(3px, -3px);
+}
+
+/* ================= CONTACT BACKGROUND ================= */
 
 .contact-page {
     position: relative;
@@ -249,9 +276,7 @@ button, input, select, textarea {
     pointer-events: none;
 }
 
-/* ================================================
-   MAIN LAYOUT
-================================================ */
+/* ================= MAIN LAYOUT ================= */
 
 .contact-layout {
     max-width: 1500px;
@@ -306,9 +331,7 @@ button, input, select, textarea {
     line-height: 1.85;
 }
 
-/* ================================================
-   CONTACT CATEGORIES
-================================================ */
+/* ================= CONTACT CATEGORIES ================= */
 
 .contact-categories {
     max-width: 440px;
@@ -325,9 +348,23 @@ button, input, select, textarea {
 
 .category-icon {
     width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     color: var(--orange);
-    font-size: 25px;
-    text-align: center;
+}
+
+.category-icon svg {
+    display: block;
+    width: 25px;
+    height: 25px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: square;
+    stroke-linejoin: miter;
 }
 
 .category h3 {
@@ -340,6 +377,7 @@ button, input, select, textarea {
 .category p {
     color: var(--muted);
     font-size: 11px;
+    line-height: 1.6;
 }
 
 .direct-email {
@@ -357,6 +395,9 @@ button, input, select, textarea {
 
 .direct-email a {
     width: fit-content;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     font-size: 13px;
     transition: color .3s ease;
 }
@@ -365,9 +406,7 @@ button, input, select, textarea {
     color: var(--orange);
 }
 
-/* ================================================
-   FORM PANEL
-================================================ */
+/* ================= FORM PANEL ================= */
 
 .form-panel {
     padding: 43px;
@@ -378,6 +417,8 @@ button, input, select, textarea {
         0 20px 80px rgba(0,0,0,.5),
         0 0 60px rgba(255,90,31,.07);
     backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    scroll-margin-top: 100px;
 }
 
 .form-heading {
@@ -484,6 +525,10 @@ button, input, select, textarea {
 .submit-button {
     padding: 19px 25px;
     min-width: 190px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
     background: var(--orange);
     border: 1px solid var(--orange);
     color: #090909;
@@ -494,8 +539,9 @@ button, input, select, textarea {
     transition: all .3s ease;
 }
 
-.submit-button span {
-    margin-left: 17px;
+.submit-button .icon-arrow {
+    width: 14px;
+    height: 14px;
 }
 
 .submit-button:hover {
@@ -503,9 +549,7 @@ button, input, select, textarea {
     color: var(--orange);
 }
 
-/* ================================================
-   BOTTOM LABEL
-================================================ */
+/* ================= BOTTOM LABEL ================= */
 
 .page-bottom {
     position: relative;
@@ -521,9 +565,7 @@ button, input, select, textarea {
     letter-spacing: 1.5px;
 }
 
-/* ================================================
-   FOOTER
-================================================ */
+/* ================= FOOTER ================= */
 
 .site-footer {
     min-height: 105px;
@@ -539,6 +581,7 @@ button, input, select, textarea {
 .site-footer .brand img {
     width: 34px;
     height: 34px;
+    object-fit: contain;
 }
 
 .site-footer .brand span {
@@ -552,11 +595,10 @@ button, input, select, textarea {
     letter-spacing: 1.2px;
 }
 
-/* ================================================
-   ANIMATION
-================================================ */
+/* ================= ANIMATION ================= */
 
 @media (prefers-reduced-motion: no-preference) {
+
     .contact-intro,
     .form-panel {
         animation: fadeUp .9s ease both;
@@ -576,6 +618,7 @@ button, input, select, textarea {
         opacity: 0;
         transform: translateY(25px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -583,15 +626,19 @@ button, input, select, textarea {
 }
 
 @keyframes beamGlow {
-    from { opacity: .3; }
-    to { opacity: .7; }
+    from {
+        opacity: .3;
+    }
+
+    to {
+        opacity: .7;
+    }
 }
 
-/* ================================================
-   TABLET
-================================================ */
+/* ================= TABLET ================= */
 
 @media (max-width: 1050px) {
+
     .contact-layout {
         grid-template-columns: 1fr;
         gap: 55px;
@@ -615,122 +662,12 @@ button, input, select, textarea {
     }
 }
 
-/* ================================================
-   MOBILE
-================================================ */
+/* ================= MOBILE ================= */
 
 @media (max-width: 700px) {
 
-    .site-header {
-        height: 75px;
-        padding: 0 6%;
-    }
-
-    .site-header .brand-logo {
-        width: 36px;
-        height: 36px;
-    }
-
-    .brand-name {
-        font-size: 9px;
-        letter-spacing: .6px;
-    }
-
-    .menu-toggle {
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-        z-index: 30;
-    }
-
-    .menu-toggle span {
-        width: 25px;
-        height: 1px;
-    }
-
-    .main-nav {
-        display: none;
-        position: absolute;
-        top: 74px;
-        left: 0;
-        right: 0;
-        padding: 28px 7%;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 25px;
-        background: #090909;
-        border-bottom: 1px solid var(--line);
-    }
-
-    .main-nav.open {
-        display: flex;
-    }
-
-    .contact-page {
-        padding: 105px 6% 45px;
-    }
-
-    .contact-layout {
-        gap: 45px;
-    }
-
-    .contact-intro h1 {
-        font-size: clamp(55px,13vw,78px);
-        letter-spacing: -3px;
-    }
-
-    .intro-text {
-        font-size: 13px;
-    }
-
-    .form-panel {
-        padding: 25px 20px;
-    }
-
-    .form-row {
-        grid-template-columns: 1fr;
-        gap: 0;
-    }
-
-    .form-heading h2 {
-        font-size: 19px;
-    }
-
-    .form-footer {
-        flex-direction: column;
-        align-items: stretch;
-    }
-
-    .form-footer p {
-        max-width: 100%;
-    }
-
-    .submit-button {
-        width: 100%;
-    }
-
-    .page-bottom {
-        flex-direction: column;
-        gap: 12px;
-        font-size: 8px;
-        margin-top: 55px;
-    }
-
-    .site-footer {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 30px 6%;
-    }
-}
-
-
-/* =====================================================
-   SURLA CONTACT — REFINED MOBILE LAYOUT
-   Desktop layout is preserved.
-===================================================== */
-
-@media (max-width: 700px) {
-    html, body {
+    html,
+    body {
         width: 100%;
         overflow-x: hidden;
     }
@@ -756,14 +693,35 @@ button, input, select, textarea {
     }
 
     .menu-toggle {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        z-index: 30;
         padding: 10px 0 10px 10px;
     }
 
+    .menu-toggle span {
+        width: 25px;
+        height: 1px;
+    }
+
     .main-nav {
+        display: none;
+        position: absolute;
         top: 69px;
+        left: 0;
+        right: 0;
         padding: 24px 6% 28px;
+        flex-direction: column;
+        align-items: flex-start;
         gap: 0;
+        background: #090909;
         border-top: 1px solid rgba(255,255,255,.08);
+        border-bottom: 1px solid var(--line);
+    }
+
+    .main-nav.open {
+        display: flex;
     }
 
     .main-nav a {
@@ -776,6 +734,7 @@ button, input, select, textarea {
 
     .main-nav .nav-contact {
         width: auto;
+        display: inline-flex;
         margin-top: 15px;
         padding: 13px 16px;
         border: 1px solid var(--line);
@@ -807,7 +766,7 @@ button, input, select, textarea {
     }
 
     .contact-intro h1 {
-        font-size: clamp(48px, 12.5vw, 66px);
+        font-size: clamp(48px,12.5vw,66px);
         line-height: .98;
         letter-spacing: -3px;
     }
@@ -831,7 +790,13 @@ button, input, select, textarea {
 
     .category-icon {
         width: 32px;
-        font-size: 21px;
+        height: 32px;
+        flex-basis: 32px;
+    }
+
+    .category-icon svg {
+        width: 22px;
+        height: 22px;
     }
 
     .category h3 {
@@ -964,7 +929,10 @@ button, input, select, textarea {
     }
 }
 
+/* ================= SMALL MOBILE ================= */
+
 @media (max-width: 380px) {
+
     .contact-page {
         padding-left: 5%;
         padding-right: 5%;
@@ -981,5 +949,18 @@ button, input, select, textarea {
 
     .category p {
         font-size: 9px;
+    }
+}
+
+/* ================= ACCESSIBILITY ================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
     }
 }
