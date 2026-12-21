@@ -1436,3 +1436,16 @@ img {
         pointer-events: none !important;
     }
 }
+/* SURLA SERVICE ARROWS — FORCE CLEAN TEXT STYLE */
+
+.service-item > b {
+    font-family: Arial, sans-serif;
+    font-size: 19px;
+    font-weight: 400;
+    color: #ff5a1f;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    line-height: 1;
+    -webkit-text-fill-color: #ff5a1f;
+}
