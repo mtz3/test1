@@ -1600,3 +1600,30 @@ a:hover .icon-arrow {
     max-width: none;
     margin: 0 auto;
 }
+/* REMOVE DECORATIVE BOXES FROM MOBILE HERO */
+
+@media (max-width: 800px) {
+
+    .hero-bottom p {
+        border: none !important;
+        outline: none !important;
+        box-shadow: none !important;
+        background: transparent !important;
+        padding: 0 !important;
+    }
+
+    .hero-content::before,
+    .hero-content::after,
+    .hero h1::before,
+    .hero h1::after {
+        content: none !important;
+        display: none !important;
+    }
+
+    .hero-content,
+    .hero h1,
+    .hero-bottom {
+        outline: none !important;
+        box-shadow: none !important;
+    }
+}
