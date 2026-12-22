@@ -1627,3 +1627,50 @@ a:hover .icon-arrow {
         box-shadow: none !important;
     }
 }
+
+/* =====================================================
+   MOBILE SCROLL PERFORMANCE FIX
+===================================================== */
+
+@media (max-width: 800px) {
+
+    html {
+        scroll-behavior: auto !important;
+        overflow-x: clip;
+        overscroll-behavior-y: auto;
+    }
+
+    body {
+        overflow-x: clip;
+        overscroll-behavior-y: auto;
+        -webkit-overflow-scrolling: touch;
+        touch-action: pan-y;
+    }
+
+    /* Release unnecessary GPU layers */
+    .hero-content,
+    .hero-image,
+    .intro-copy,
+    .section-heading,
+    .service-item,
+    .approach-top,
+    .approach-visual,
+    .approach-pillar,
+    .contact-main {
+        will-change: auto !important;
+    }
+
+    /* Reduce expensive image rendering */
+    .hero-image,
+    .approach-image {
+        will-change: auto !important;
+        transition: none !important;
+    }
+
+    /* Avoid hover transforms on touch devices */
+    .service-item:hover,
+    .approach-pillar:hover,
+    .approach-visual:hover .approach-image {
+        transform: none;
+    }
+}

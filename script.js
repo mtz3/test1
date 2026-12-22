@@ -1,8 +1,8 @@
 
 /* =====================================================
    SURLA SPORTS MANAGEMENT
-   ADVANCED CINEMATIC MOTION ENGINE
-   Mobile scrolling optimized
+   CINEMATIC MOTION ENGINE
+   iPhone Safari scroll optimisation
 ===================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -20,7 +20,15 @@ document.addEventListener("DOMContentLoaded", () => {
     const menuToggle = document.querySelector(".menu-toggle");
     const mainNav = document.querySelector(".main-nav");
 
+    const isMobile = window.matchMedia("(max-width: 800px)").matches;
+    const canHover = window.matchMedia(
+        "(hover: hover) and (pointer: fine)"
+    ).matches;
+
+    // -------------------------------------------------
     // MOBILE NAVIGATION
+    // -------------------------------------------------
+
     if (menuToggle && mainNav) {
 
         menuToggle.addEventListener("click", () => {
@@ -43,7 +51,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // -------------------------------------------------
-    // ACCESSIBILITY AND DEVICE SETTINGS
+    // ACCESSIBILITY
     // -------------------------------------------------
 
     const reducedMotion = window.matchMedia(
@@ -60,41 +68,27 @@ document.addEventListener("DOMContentLoaded", () => {
 
     gsap.registerPlugin(ScrollTrigger);
 
-    const mobileQuery = window.matchMedia("(max-width: 800px)");
-    const hoverQuery = window.matchMedia(
-        "(hover: hover) and (pointer: fine)"
-    );
-
-    const isMobile = mobileQuery.matches;
-    const canHover = hoverQuery.matches;
-
     // -------------------------------------------------
-    // SMOOTH SCROLL — DESKTOP ONLY
-    // MOBILE USES NATIVE BROWSER SCROLLING
+    // LENIS — DESKTOP ONLY
+    // IMPORTANT: iPhone uses native Safari scrolling.
     // -------------------------------------------------
 
     let lenis = null;
 
-    if (typeof Lenis !== "undefined" && !isMobile) {
+    if (!isMobile && typeof Lenis !== "undefined") {
 
         lenis = new Lenis({
-            duration: 1.1,
+            duration: 1.15,
             smoothWheel: true,
             wheelMultiplier: 0.9,
-            autoRaf: false
+            autoRaf: true
         });
 
         lenis.on("scroll", ScrollTrigger.update);
-
-        gsap.ticker.add((time) => {
-            lenis.raf(time * 1000);
-        });
-
-        gsap.ticker.lagSmoothing(0);
     }
 
     // -------------------------------------------------
-    // HERO — CINEMATIC INTRO
+    // HERO INTRO
     // -------------------------------------------------
 
     const hero = document.querySelector(".hero");
@@ -110,10 +104,10 @@ document.addEventListener("DOMContentLoaded", () => {
     if (heroImage) {
         heroTimeline.fromTo(
             heroImage,
-            { scale: 1.2 },
+            { scale: isMobile ? 1.08 : 1.2 },
             {
                 scale: 1.05,
-                duration: 2.4,
+                duration: isMobile ? 1.5 : 2.4,
                 ease: "power2.out"
             }
         );
@@ -124,24 +118,24 @@ document.addEventListener("DOMContentLoaded", () => {
             opacity: 0,
             y: 25,
             duration: 0.8
-        }, "-=1.6");
+        }, "-=1.2");
     }
 
     if (heroTitle) {
         heroTimeline.from(heroTitle, {
             opacity: 0,
-            y: 100,
+            y: isMobile ? 45 : 100,
             clipPath: "inset(0 0 100% 0)",
-            duration: 1.25
-        }, "-=1.1");
+            duration: isMobile ? 0.85 : 1.25
+        }, "-=0.9");
     }
 
     if (document.querySelector(".hero-bottom")) {
         heroTimeline.from(".hero-bottom", {
             opacity: 0,
-            y: 40,
-            duration: 1
-        }, "-=0.65");
+            y: 30,
+            duration: 0.8
+        }, "-=0.5");
     }
 
     if (document.querySelector(".vertical-note")) {
@@ -149,7 +143,7 @@ document.addEventListener("DOMContentLoaded", () => {
             opacity: 0,
             x: 20,
             duration: 0.8
-        }, "-=0.5");
+        }, "-=0.4");
     }
 
     if (document.querySelector(".hero-index")) {
@@ -160,36 +154,43 @@ document.addEventListener("DOMContentLoaded", () => {
         }, "-=0.4");
     }
 
-    // HERO IMAGE PARALLAX
-    if (hero && heroImage) {
+    // -------------------------------------------------
+    // DESKTOP HERO PARALLAX
+    // -------------------------------------------------
+
+    if (!isMobile && hero && heroImage) {
 
         gsap.to(heroImage, {
-            yPercent: isMobile ? 8 : 22,
-            scale: isMobile ? 1.08 : 1.17,
+            yPercent: 18,
+            scale: 1.15,
             ease: "none",
             scrollTrigger: {
                 trigger: hero,
                 start: "top top",
                 end: "bottom top",
-                scrub: isMobile ? true : 1.2
+                scrub: 1.5
             }
         });
     }
 
-    // HERO POINTER MOVEMENT — DESKTOP
-    if (hero && heroImage && canHover && !isMobile) {
+    // -------------------------------------------------
+    // DESKTOP POINTER MOVEMENT
+    // -------------------------------------------------
+
+    if (!isMobile && canHover && hero && heroImage) {
 
         const moveX = gsap.quickTo(heroImage, "x", {
-            duration: 1.1,
+            duration: 1,
             ease: "power3.out"
         });
 
         const moveY = gsap.quickTo(heroImage, "y", {
-            duration: 1.1,
+            duration: 1,
             ease: "power3.out"
         });
 
         hero.addEventListener("mousemove", (event) => {
+
             const rect = hero.getBoundingClientRect();
 
             const x = (event.clientX - rect.left) / rect.width - 0.5;
@@ -206,7 +207,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // -------------------------------------------------
-    // GENERAL SECTION REVEALS
+    // SECTION REVEALS
     // -------------------------------------------------
 
     const revealSelectors = [
@@ -223,21 +224,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
             gsap.from(element, {
                 opacity: 0,
-                y: isMobile ? 30 : 65,
-                duration: isMobile ? 0.7 : 1.15,
+                y: isMobile ? 28 : 55,
+                duration: isMobile ? 0.65 : 1,
                 ease: "power3.out",
                 scrollTrigger: {
                     trigger: element,
                     start: "top 90%",
-                    toggleActions: "play none none reverse"
+                    once: true
                 }
             });
-
         });
     });
 
     // -------------------------------------------------
-    // ABOUT — DEPTH AND MOVEMENT
+    // ABOUT SECTION
     // -------------------------------------------------
 
     const intro = document.querySelector(".intro");
@@ -249,32 +249,35 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (introCopy) {
             gsap.from(introCopy, {
-                x: isMobile ? -15 : -45,
+                x: isMobile ? 0 : -45,
                 opacity: 0,
-                duration: 1.1,
+                y: isMobile ? 25 : 0,
+                duration: 0.9,
                 ease: "power3.out",
                 scrollTrigger: {
                     trigger: intro,
-                    start: "top 82%"
+                    start: "top 85%",
+                    once: true
                 }
             });
         }
 
         if (introStat) {
             gsap.from(introStat, {
-                x: isMobile ? 15 : 45,
+                x: isMobile ? 0 : 45,
                 opacity: 0,
-                scale: isMobile ? 0.95 : 0.85,
-                duration: 1.2,
+                scale: 0.9,
+                duration: 1,
                 ease: "power3.out",
                 scrollTrigger: {
                     trigger: intro,
-                    start: "top 82%"
+                    start: "top 85%",
+                    once: true
                 }
             });
         }
 
-        // Extra section movement only on desktop
+        // Parallax only on desktop
         if (!isMobile) {
             gsap.to(intro, {
                 y: -25,
@@ -290,7 +293,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // -------------------------------------------------
-    // SERVICES — STAGGERED ENTRANCE
+    // SERVICES
     // -------------------------------------------------
 
     const serviceList = document.querySelector(".service-list");
@@ -301,18 +304,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
         gsap.from(serviceItems, {
             opacity: 0,
-            x: isMobile ? 20 : 90,
-            stagger: isMobile ? 0.1 : 0.17,
-            duration: isMobile ? 0.65 : 1,
+            x: isMobile ? 0 : 65,
+            y: isMobile ? 20 : 0,
+            stagger: isMobile ? 0.08 : 0.15,
+            duration: isMobile ? 0.6 : 0.9,
             ease: "power3.out",
             scrollTrigger: {
                 trigger: serviceList,
-                start: "top 88%"
+                start: "top 88%",
+                once: true
             }
         });
 
-        // SERVICE HOVER — DESKTOP ONLY
-        if (canHover && !isMobile) {
+        if (!isMobile && canHover) {
 
             serviceItems.forEach((item) => {
 
@@ -353,13 +357,12 @@ document.addEventListener("DOMContentLoaded", () => {
                         });
                     }
                 });
-
             });
         }
     }
 
     // -------------------------------------------------
-    // APPROACH — IMAGE PARALLAX
+    // APPROACH IMAGE
     // -------------------------------------------------
 
     const approachVisual = document.querySelector(".approach-visual");
@@ -367,25 +370,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (approachVisual && approachImage) {
 
-        gsap.fromTo(
-            approachImage,
-            {
-                scale: isMobile ? 1.06 : 1.2
-            },
-            {
-                scale: 1,
-                ease: "none",
-                scrollTrigger: {
-                    trigger: approachVisual,
-                    start: "top bottom",
-                    end: "bottom top",
-                    scrub: isMobile ? true : 1.4
-                }
-            }
-        );
-
-        // Additional horizontal movement only on desktop
         if (!isMobile) {
+
+            gsap.fromTo(
+                approachImage,
+                { scale: 1.2 },
+                {
+                    scale: 1,
+                    ease: "none",
+                    scrollTrigger: {
+                        trigger: approachVisual,
+                        start: "top bottom",
+                        end: "bottom top",
+                        scrub: 1.4
+                    }
+                }
+            );
 
             gsap.to(approachImage, {
                 xPercent: 5,
@@ -399,8 +399,7 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         }
 
-        // POINTER-RESPONSIVE IMAGE — DESKTOP
-        if (canHover && !isMobile) {
+        if (!isMobile && canHover) {
 
             const imageX = gsap.quickTo(approachImage, "x", {
                 duration: 1,
@@ -430,20 +429,26 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // APPROACH IMAGE CONTENT
-    const approachContent = document.querySelector(".approach-image-content");
+    // -------------------------------------------------
+    // APPROACH CONTENT
+    // -------------------------------------------------
+
+    const approachContent = document.querySelector(
+        ".approach-image-content"
+    );
 
     if (approachContent) {
 
         gsap.from(approachContent.children, {
             opacity: 0,
-            y: isMobile ? 20 : 45,
-            stagger: 0.16,
-            duration: isMobile ? 0.7 : 1,
+            y: isMobile ? 20 : 40,
+            stagger: 0.12,
+            duration: 0.8,
             ease: "power3.out",
             scrollTrigger: {
                 trigger: approachVisual || approachContent,
-                start: "top 80%"
+                start: "top 85%",
+                once: true
             }
         });
     }
@@ -458,17 +463,18 @@ document.addEventListener("DOMContentLoaded", () => {
 
         gsap.from(pillars, {
             opacity: 0,
-            y: isMobile ? 25 : 65,
-            stagger: isMobile ? 0.12 : 0.2,
-            duration: isMobile ? 0.7 : 1.1,
+            y: isMobile ? 25 : 60,
+            stagger: isMobile ? 0.1 : 0.18,
+            duration: isMobile ? 0.65 : 1,
             ease: "power3.out",
             scrollTrigger: {
                 trigger: ".approach-pillars",
-                start: "top 88%"
+                start: "top 88%",
+                once: true
             }
         });
 
-        if (canHover && !isMobile) {
+        if (!isMobile && canHover) {
 
             pillars.forEach((pillar) => {
 
@@ -487,13 +493,12 @@ document.addEventListener("DOMContentLoaded", () => {
                         ease: "power3.out"
                     });
                 });
-
             });
         }
     }
 
     // -------------------------------------------------
-    // CONTACT — DRAMATIC ENTRANCE
+    // CONTACT SECTION
     // -------------------------------------------------
 
     const contact = document.querySelector(".contact");
@@ -505,35 +510,37 @@ document.addEventListener("DOMContentLoaded", () => {
         if (contactTitle) {
             gsap.from(contactTitle, {
                 opacity: 0,
-                y: isMobile ? 30 : 85,
-                scale: isMobile ? 1 : 0.94,
-                duration: isMobile ? 0.8 : 1.2,
+                y: isMobile ? 35 : 80,
+                scale: isMobile ? 1 : 0.95,
+                duration: 1,
                 ease: "power4.out",
                 scrollTrigger: {
                     trigger: contact,
-                    start: "top 82%"
+                    start: "top 85%",
+                    once: true
                 }
             });
         }
 
         gsap.from(".contact-email, .contact-side", {
             opacity: 0,
-            y: isMobile ? 20 : 40,
-            stagger: 0.18,
-            duration: isMobile ? 0.7 : 1,
+            y: 25,
+            stagger: 0.15,
+            duration: 0.8,
             ease: "power3.out",
             scrollTrigger: {
                 trigger: contact,
-                start: "top 75%"
+                start: "top 80%",
+                once: true
             }
         });
     }
 
     // -------------------------------------------------
-    // BUTTON INTERACTIONS — DESKTOP ONLY
+    // DESKTOP BUTTON INTERACTIONS
     // -------------------------------------------------
 
-    if (canHover && !isMobile) {
+    if (!isMobile && canHover) {
 
         const buttons = gsap.utils.toArray(
             ".circle-link, .outline-button, .nav-contact, .text-link"
@@ -556,29 +563,6 @@ document.addEventListener("DOMContentLoaded", () => {
                     ease: "power2.out"
                 });
             });
-
-        });
-    }
-
-    // -------------------------------------------------
-    // SUBTLE SECTION DEPTH — DESKTOP ONLY
-    // -------------------------------------------------
-
-    if (!isMobile) {
-
-        gsap.utils.toArray(".section-pad").forEach((section) => {
-
-            gsap.to(section, {
-                backgroundPosition: "50% 55%",
-                ease: "none",
-                scrollTrigger: {
-                    trigger: section,
-                    start: "top bottom",
-                    end: "bottom top",
-                    scrub: 2
-                }
-            });
-
         });
     }
 
@@ -605,29 +589,59 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.body.appendChild(progressBar);
 
-    gsap.to(progressBar, {
-        scaleX: 1,
-        ease: "none",
-        scrollTrigger: {
-            trigger: document.documentElement,
-            start: "top top",
-            end: "max",
-            scrub: true
-        }
-    });
+    if (!isMobile) {
+
+        gsap.to(progressBar, {
+            scaleX: 1,
+            ease: "none",
+            scrollTrigger: {
+                trigger: document.documentElement,
+                start: "top top",
+                end: "max",
+                scrub: 0.25
+            }
+        });
+
+    } else {
+
+        // Lightweight native scroll progress on phones
+        let progressTicking = false;
+
+        window.addEventListener("scroll", () => {
+
+            if (progressTicking) return;
+
+            progressTicking = true;
+
+            window.requestAnimationFrame(() => {
+
+                const maxScroll =
+                    document.documentElement.scrollHeight - window.innerHeight;
+
+                const progress = maxScroll > 0
+                    ? window.scrollY / maxScroll
+                    : 0;
+
+                progressBar.style.transform = `scaleX(${progress})`;
+
+                progressTicking = false;
+            });
+
+        }, { passive: true });
+    }
 
     // -------------------------------------------------
-    // REFRESH AND FINISH
+    // REFRESH
     // -------------------------------------------------
 
     window.addEventListener("load", () => {
         ScrollTrigger.refresh();
     });
 
-    window.addEventListener("resize", () => {
-        ScrollTrigger.refresh();
-    });
-
-    console.log("SURLA — Optimized cinematic motion engine loaded.");
+    console.log(
+        isMobile
+            ? "SURLA — Native mobile scrolling enabled."
+            : "SURLA — Desktop cinematic scrolling enabled."
+    );
 
 });
