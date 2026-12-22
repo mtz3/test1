@@ -2,7 +2,7 @@
 /* =====================================================
    SURLA SPORTS MANAGEMENT
    ADVANCED CINEMATIC MOTION ENGINE
-   Existing design preserved — movement expanded.
+   Mobile scrolling optimized
 ===================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -43,7 +43,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // -------------------------------------------------
-    // ACCESSIBILITY AND LIBRARY CHECK
+    // ACCESSIBILITY AND DEVICE SETTINGS
     // -------------------------------------------------
 
     const reducedMotion = window.matchMedia(
@@ -60,22 +60,27 @@ document.addEventListener("DOMContentLoaded", () => {
 
     gsap.registerPlugin(ScrollTrigger);
 
-    const isMobile = window.matchMedia("(max-width: 800px)").matches;
-    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const mobileQuery = window.matchMedia("(max-width: 800px)");
+    const hoverQuery = window.matchMedia(
+        "(hover: hover) and (pointer: fine)"
+    );
+
+    const isMobile = mobileQuery.matches;
+    const canHover = hoverQuery.matches;
 
     // -------------------------------------------------
-    // LENIS — SMOOTH SCROLL
+    // SMOOTH SCROLL — DESKTOP ONLY
+    // MOBILE USES NATIVE BROWSER SCROLLING
     // -------------------------------------------------
 
     let lenis = null;
 
-    if (typeof Lenis !== "undefined") {
+    if (typeof Lenis !== "undefined" && !isMobile) {
 
         lenis = new Lenis({
-            duration: 1.2,
+            duration: 1.1,
             smoothWheel: true,
             wheelMultiplier: 0.9,
-            touchMultiplier: 1.3,
             autoRaf: false
         });
 
@@ -105,9 +110,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (heroImage) {
         heroTimeline.fromTo(
             heroImage,
-            {
-                scale: 1.2
-            },
+            { scale: 1.2 },
             {
                 scale: 1.05,
                 duration: 2.4,
@@ -161,14 +164,14 @@ document.addEventListener("DOMContentLoaded", () => {
     if (hero && heroImage) {
 
         gsap.to(heroImage, {
-            yPercent: 22,
-            scale: 1.17,
+            yPercent: isMobile ? 8 : 22,
+            scale: isMobile ? 1.08 : 1.17,
             ease: "none",
             scrollTrigger: {
                 trigger: hero,
                 start: "top top",
                 end: "bottom top",
-                scrub: 1.2
+                scrub: isMobile ? true : 1.2
             }
         });
     }
@@ -220,12 +223,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
             gsap.from(element, {
                 opacity: 0,
-                y: 65,
-                duration: 1.15,
+                y: isMobile ? 30 : 65,
+                duration: isMobile ? 0.7 : 1.15,
                 ease: "power3.out",
                 scrollTrigger: {
                     trigger: element,
-                    start: "top 88%",
+                    start: "top 90%",
                     toggleActions: "play none none reverse"
                 }
             });
@@ -246,41 +249,44 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (introCopy) {
             gsap.from(introCopy, {
-                x: -45,
+                x: isMobile ? -15 : -45,
                 opacity: 0,
                 duration: 1.1,
                 ease: "power3.out",
                 scrollTrigger: {
                     trigger: intro,
-                    start: "top 78%"
+                    start: "top 82%"
                 }
             });
         }
 
         if (introStat) {
             gsap.from(introStat, {
-                x: 45,
+                x: isMobile ? 15 : 45,
                 opacity: 0,
-                scale: 0.85,
+                scale: isMobile ? 0.95 : 0.85,
                 duration: 1.2,
-                ease: "back.out(1.4)",
+                ease: "power3.out",
                 scrollTrigger: {
                     trigger: intro,
-                    start: "top 78%"
+                    start: "top 82%"
                 }
             });
         }
 
-        gsap.to(intro, {
-            y: -25,
-            ease: "none",
-            scrollTrigger: {
-                trigger: intro,
-                start: "top bottom",
-                end: "bottom top",
-                scrub: 1.5
-            }
-        });
+        // Extra section movement only on desktop
+        if (!isMobile) {
+            gsap.to(intro, {
+                y: -25,
+                ease: "none",
+                scrollTrigger: {
+                    trigger: intro,
+                    start: "top bottom",
+                    end: "bottom top",
+                    scrub: 1.5
+                }
+            });
+        }
     }
 
     // -------------------------------------------------
@@ -295,17 +301,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
         gsap.from(serviceItems, {
             opacity: 0,
-            x: 90,
-            stagger: 0.17,
-            duration: 1,
+            x: isMobile ? 20 : 90,
+            stagger: isMobile ? 0.1 : 0.17,
+            duration: isMobile ? 0.65 : 1,
             ease: "power3.out",
             scrollTrigger: {
                 trigger: serviceList,
-                start: "top 82%"
+                start: "top 88%"
             }
         });
 
-        // SERVICE HOVER INTERACTIONS — DESKTOP
+        // SERVICE HOVER — DESKTOP ONLY
         if (canHover && !isMobile) {
 
             serviceItems.forEach((item) => {
@@ -324,7 +330,6 @@ document.addEventListener("DOMContentLoaded", () => {
                         gsap.to(arrow, {
                             x: 5,
                             y: -5,
-                            rotation: 0,
                             duration: 0.4,
                             ease: "power3.out"
                         });
@@ -365,7 +370,7 @@ document.addEventListener("DOMContentLoaded", () => {
         gsap.fromTo(
             approachImage,
             {
-                scale: 1.2
+                scale: isMobile ? 1.06 : 1.2
             },
             {
                 scale: 1,
@@ -374,22 +379,25 @@ document.addEventListener("DOMContentLoaded", () => {
                     trigger: approachVisual,
                     start: "top bottom",
                     end: "bottom top",
-                    scrub: 1.4
+                    scrub: isMobile ? true : 1.4
                 }
             }
         );
 
-        // HORIZONTAL IMAGE MOVEMENT
-        gsap.to(approachImage, {
-            xPercent: isMobile ? 2 : 5,
-            ease: "none",
-            scrollTrigger: {
-                trigger: approachVisual,
-                start: "top bottom",
-                end: "bottom top",
-                scrub: 1.5
-            }
-        });
+        // Additional horizontal movement only on desktop
+        if (!isMobile) {
+
+            gsap.to(approachImage, {
+                xPercent: 5,
+                ease: "none",
+                scrollTrigger: {
+                    trigger: approachVisual,
+                    start: "top bottom",
+                    end: "bottom top",
+                    scrub: 1.5
+                }
+            });
+        }
 
         // POINTER-RESPONSIVE IMAGE — DESKTOP
         if (canHover && !isMobile) {
@@ -429,13 +437,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
         gsap.from(approachContent.children, {
             opacity: 0,
-            y: 45,
+            y: isMobile ? 20 : 45,
             stagger: 0.16,
-            duration: 1,
+            duration: isMobile ? 0.7 : 1,
             ease: "power3.out",
             scrollTrigger: {
                 trigger: approachVisual || approachContent,
-                start: "top 75%"
+                start: "top 80%"
             }
         });
     }
@@ -450,13 +458,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
         gsap.from(pillars, {
             opacity: 0,
-            y: 65,
-            stagger: 0.2,
-            duration: 1.1,
+            y: isMobile ? 25 : 65,
+            stagger: isMobile ? 0.12 : 0.2,
+            duration: isMobile ? 0.7 : 1.1,
             ease: "power3.out",
             scrollTrigger: {
                 trigger: ".approach-pillars",
-                start: "top 85%"
+                start: "top 88%"
             }
         });
 
@@ -497,32 +505,32 @@ document.addEventListener("DOMContentLoaded", () => {
         if (contactTitle) {
             gsap.from(contactTitle, {
                 opacity: 0,
-                y: 85,
-                scale: 0.94,
-                duration: 1.2,
+                y: isMobile ? 30 : 85,
+                scale: isMobile ? 1 : 0.94,
+                duration: isMobile ? 0.8 : 1.2,
                 ease: "power4.out",
                 scrollTrigger: {
                     trigger: contact,
-                    start: "top 75%"
+                    start: "top 82%"
                 }
             });
         }
 
         gsap.from(".contact-email, .contact-side", {
             opacity: 0,
-            y: 40,
+            y: isMobile ? 20 : 40,
             stagger: 0.18,
-            duration: 1,
+            duration: isMobile ? 0.7 : 1,
             ease: "power3.out",
             scrollTrigger: {
                 trigger: contact,
-                start: "top 65%"
+                start: "top 75%"
             }
         });
     }
 
     // -------------------------------------------------
-    // BUTTON INTERACTIONS
+    // BUTTON INTERACTIONS — DESKTOP ONLY
     // -------------------------------------------------
 
     if (canHover && !isMobile) {
@@ -553,7 +561,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // -------------------------------------------------
-    // SUBTLE SECTION DEPTH
+    // SUBTLE SECTION DEPTH — DESKTOP ONLY
     // -------------------------------------------------
 
     if (!isMobile) {
@@ -604,7 +612,7 @@ document.addEventListener("DOMContentLoaded", () => {
             trigger: document.documentElement,
             start: "top top",
             end: "max",
-            scrub: 0.25
+            scrub: true
         }
     });
 
@@ -620,6 +628,6 @@ document.addEventListener("DOMContentLoaded", () => {
         ScrollTrigger.refresh();
     });
 
-    console.log("SURLA — Advanced cinematic motion engine loaded.");
+    console.log("SURLA — Optimized cinematic motion engine loaded.");
 
 });
