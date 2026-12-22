@@ -16,8 +16,6 @@
 
 <body>
 
-
-<!-- HEADER -->
 <header class="site-header" id="top">
 
     <a class="brand" href="index.html" aria-label="Surla Sports Management home">
@@ -35,15 +33,16 @@
         <a href="index.html#services">SERVICES</a>
         <a href="index.html#approach">OUR APPROACH</a>
         <a href="#contact-form" class="nav-contact">
-            LET'S TALK <span>↗</span>
+            LET'S TALK
+            <svg class="interface-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 19L19 5M7 5H19V17"/>
+            </svg>
         </a>
     </nav>
 
 </header>
 
-
 <main>
-
     <section class="contact-page">
 
         <div class="ambient-light"></div>
@@ -59,10 +58,7 @@
                     GET IN TOUCH
                 </div>
 
-                <h1>
-                    CONTACT<br>
-                    <em>SURLA.</em>
-                </h1>
+                <h1>CONTACT<br><em>SURLA.</em></h1>
 
                 <p class="intro-text">
                     Whether you're an athlete, club or industry professional,
@@ -73,7 +69,11 @@
                 <div class="contact-categories">
 
                     <div class="category">
-                        <span class="category-icon">↗</span>
+                        <span class="category-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M5 19L19 5M7 5H19V17"/>
+                            </svg>
+                        </span>
                         <div>
                             <h3>ATHLETES</h3>
                             <p>Representation and career guidance.</p>
@@ -81,7 +81,11 @@
                     </div>
 
                     <div class="category">
-                        <span class="category-icon">◇</span>
+                        <span class="category-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 3L21 12L12 21L3 12Z"/>
+                            </svg>
+                        </span>
                         <div>
                             <h3>CLUBS</h3>
                             <p>Player opportunities and collaboration.</p>
@@ -89,7 +93,11 @@
                     </div>
 
                     <div class="category">
-                        <span class="category-icon">＋</span>
+                        <span class="category-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 4V20M4 12H20"/>
+                            </svg>
+                        </span>
                         <div>
                             <h3>PARTNERS</h3>
                             <p>Strategic projects and long-term relationships.</p>
@@ -101,7 +109,10 @@
                 <div class="direct-email">
                     <span>DIRECT ENQUIRIES</span>
                     <a href="mailto:Julian.surla@gmail.com">
-                        Julian.surla@gmail.com ↗
+                        Julian.surla@gmail.com
+                        <svg class="interface-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M5 19L19 5M7 5H19V17"/>
+                        </svg>
                     </a>
                 </div>
 
@@ -115,62 +126,34 @@
                     <p>Tell us a little about yourself.</p>
                 </div>
 
-                <form
-                    id="contactForm"
+                <form id="contactForm"
                     action="https://formsubmit.co/Julian.surla@gmail.com"
-                    method="POST"
-                >
+                    method="POST">
 
                     <input type="hidden" name="_subject" value="New enquiry - Surla Sports Management">
                     <input type="hidden" name="_template" value="table">
 
                     <div class="form-row">
-
                         <div class="form-group">
                             <label for="firstName">FIRST NAME *</label>
-                            <input
-                                type="text"
-                                id="firstName"
-                                name="First name"
-                                placeholder="Your first name"
-                                required
-                            >
+                            <input type="text" id="firstName" name="First name" placeholder="Your first name" required>
                         </div>
 
                         <div class="form-group">
                             <label for="lastName">LAST NAME *</label>
-                            <input
-                                type="text"
-                                id="lastName"
-                                name="Last name"
-                                placeholder="Your last name"
-                                required
-                            >
+                            <input type="text" id="lastName" name="Last name" placeholder="Your last name" required>
                         </div>
-
                     </div>
 
                     <div class="form-group">
                         <label for="email">EMAIL ADDRESS *</label>
-                        <input
-                            type="email"
-                            id="email"
-                            name="Email"
-                            placeholder="Your email address"
-                            required
-                        >
+                        <input type="email" id="email" name="Email" placeholder="Your email address" required>
                     </div>
 
                     <div class="form-row">
-
                         <div class="form-group">
                             <label for="phone">PHONE NUMBER</label>
-                            <input
-                                type="tel"
-                                id="phone"
-                                name="Phone"
-                                placeholder="+46 ..."
-                            >
+                            <input type="tel" id="phone" name="Phone" placeholder="+46 ...">
                         </div>
 
                         <div class="form-group">
@@ -183,17 +166,11 @@
                                 <option value="Other">Other</option>
                             </select>
                         </div>
-
                     </div>
 
                     <div class="form-group">
                         <label for="message">YOUR MESSAGE *</label>
-                        <textarea
-                            id="message"
-                            name="Message"
-                            placeholder="Tell us about yourself and what you're looking for..."
-                            required
-                        ></textarea>
+                        <textarea id="message" name="Message" placeholder="Tell us about yourself and what you're looking for..." required></textarea>
                     </div>
 
                     <div class="form-footer">
@@ -203,7 +180,10 @@
                         </p>
 
                         <button type="submit" class="submit-button">
-                            SEND MESSAGE <span>↗</span>
+                            SEND MESSAGE
+                            <svg class="interface-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M5 19L19 5M7 5H19V17"/>
+                            </svg>
                         </button>
                     </div>
 
@@ -219,20 +199,16 @@
         </div>
 
     </section>
-
 </main>
 
 <footer class="site-footer">
-
     <a class="brand" href="index.html">
         <img src="images/logo.png" alt="Surla logo">
         <span>SURLA <b>SPORTS MANAGEMENT</b></span>
     </a>
 
     <p>INDEPENDENT BASKETBALL REPRESENTATION</p>
-
     <span>© <span id="year"></span> SURLA SPORTS MANAGEMENT.</span>
-
 </footer>
 
 <script src="js/gsap.min.js"></script>
