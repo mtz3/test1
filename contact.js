@@ -6,59 +6,51 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    // ================================================
     // FOOTER YEAR
-    // ================================================
-
     const year = document.getElementById("year");
 
     if (year) {
         year.textContent = new Date().getFullYear();
     }
 
-    // ================================================
     // MOBILE NAVIGATION
-    // ================================================
-
     const menuToggle = document.getElementById("menuToggle");
     const navigation = document.getElementById("navigation");
 
     if (menuToggle && navigation) {
 
         menuToggle.addEventListener("click", () => {
-            const isOpen = navigation.classList.toggle("active");
+            const isOpen = navigation.classList.toggle("open");
+
             menuToggle.setAttribute("aria-expanded", String(isOpen));
+            menuToggle.setAttribute(
+                "aria-label",
+                isOpen ? "Close navigation" : "Open navigation"
+            );
         });
 
         navigation.querySelectorAll("a").forEach((link) => {
             link.addEventListener("click", () => {
-                navigation.classList.remove("active");
+                navigation.classList.remove("open");
                 menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.setAttribute("aria-label", "Open navigation");
             });
         });
 
     }
 
-    // ================================================
     // FORM SUBMISSION
-    // ================================================
-
     const contactForm = document.getElementById("contactForm");
     const submitButton = document.querySelector(".submit-button");
 
     if (contactForm && submitButton) {
-
         contactForm.addEventListener("submit", () => {
             submitButton.innerHTML = "SENDING...";
             submitButton.disabled = true;
         });
-
     }
 
-    // ================================================
     // CHECK ANIMATION LIBRARIES
-    // ================================================
-
     if (
         typeof gsap === "undefined" ||
         typeof ScrollTrigger === "undefined"
@@ -78,10 +70,7 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
     }
 
-    // ================================================
     // LENIS — SMOOTH SCROLL
-    // ================================================
-
     let lenis = null;
 
     if (typeof Lenis !== "undefined") {
@@ -103,14 +92,9 @@ document.addEventListener("DOMContentLoaded", () => {
         gsap.ticker.lagSmoothing(0);
     }
 
-    // ================================================
     // INTRO ANIMATION
-    // ================================================
-
     const introTimeline = gsap.timeline({
-        defaults: {
-            ease: "power4.out"
-        }
+        defaults: { ease: "power4.out" }
     });
 
     introTimeline
@@ -142,14 +126,9 @@ document.addEventListener("DOMContentLoaded", () => {
             duration: 0.8
         }, "-=0.3");
 
-    // ================================================
     // FORM PANEL INTRO
-    // ================================================
-
     const formTimeline = gsap.timeline({
-        defaults: {
-            ease: "power3.out"
-        }
+        defaults: { ease: "power3.out" }
     });
 
     formTimeline
@@ -176,10 +155,7 @@ document.addEventListener("DOMContentLoaded", () => {
             duration: 0.7
         }, 1.25);
 
-    // ================================================
     // BACKGROUND MOVEMENT
-    // ================================================
-
     gsap.to(".ambient-light", {
         scale: 1.15,
         x: 35,
@@ -208,10 +184,7 @@ document.addEventListener("DOMContentLoaded", () => {
         ease: "sine.inOut"
     });
 
-    // ================================================
     // BACKGROUND PARALLAX
-    // ================================================
-
     gsap.to(".ambient-light", {
         yPercent: 15,
         ease: "none",
@@ -223,10 +196,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // ================================================
     // CONTACT CATEGORIES
-    // ================================================
-
     gsap.from(".category", {
         opacity: 0,
         x: -35,
@@ -239,10 +209,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // ================================================
     // FORM PANEL SCROLL REVEAL
-    // ================================================
-
     gsap.from(".form-panel", {
         y: 45,
         opacity: 0,
@@ -254,10 +221,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // ================================================
     // FOOTER REVEAL
-    // ================================================
-
     gsap.from(".page-bottom", {
         opacity: 0,
         y: 30,
@@ -269,10 +233,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // ================================================
     // BUTTON INTERACTION
-    // ================================================
-
     if (submitButton) {
 
         submitButton.addEventListener("mouseenter", () => {
@@ -293,10 +254,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-    // ================================================
     // SCROLL PROGRESS BAR
-    // ================================================
-
     const progressBar = document.createElement("div");
 
     progressBar.style.cssText = `
@@ -325,10 +283,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // ================================================
     // REFRESH SCROLL TRIGGERS
-    // ================================================
-
     window.addEventListener("load", () => {
         ScrollTrigger.refresh();
     });
