@@ -1,220 +1,42 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Contact Surla Sports Management.">
-    <title>Contact | Surla Sports Management</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="contact.css">
-</head>
-
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#050505"><title>Contact — Surla Sports Management</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="contact.css"><script defer src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script><script defer src="contact.js"></script></head>
 <body>
+<header class="site-header">
 
-<header class="site-header" id="top">
+  <a class="site-logo" href="index.html" aria-label="Surla Sports Management home">
+    <img src="images/ssm-logo.webp" alt="SSM">
+  </a>
 
-    <a class="brand" href="index.html" aria-label="Surla Sports Management home">
-        <img class="brand-logo" src="images/logo.png" alt="Surla Sports Management logo">
-        <span class="brand-name">SURLA <b>SPORTS MANAGEMENT</b></span>
-    </a>
+  <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+    <span></span>
+    <span></span>
+  </button>
 
-    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
-        <span></span>
-        <span></span>
-    </button>
-
-    <nav class="main-nav navigation" id="navigation" aria-label="Main navigation">
-        <a href="index.html#about">ABOUT</a>
-        <a href="index.html#services">SERVICES</a>
-        <a href="index.html#approach">OUR APPROACH</a>
-        <a href="#contact-form" class="nav-contact">
-            LET'S TALK
-            <svg class="interface-arrow" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M5 19L19 5M7 5H19V17"/>
-            </svg>
-        </a>
-    </nav>
+  <nav class="navigation">
+    <a href="#about">ABOUT</a>
+    <a href="#services">WHAT WE DO</a>
+    <a href="#approach">APPROACH</a>
+    <a class="nav-contact" href="contact.html">CONTACT <span>↗</span></a>
+  </nav>
 
 </header>
+<main class="contact-page"><div class="contact-top"><p class="eyebrow">SURLA SPORTS MANAGEMENT <span>— GET IN TOUCH</span></p><h1>START A<br><em>CONVERSATION.</em></h1><p class="lead">For athletes, clubs and partners. Tell us a little about what you have in mind and we’ll be in touch.</p></div>
+<div class="contact-grid"><div class="contact-details"><p class="eyebrow">DIRECT CONTACT</p><a class="email-link" href="mailto:Julian.surla@gmail.com">Julian.surla@gmail.com ↗</a><div class="contact-categories"><span>ATHLETES</span><span>CLUBS</span><span>PARTNERS</span></div></div>
+<form id="contactForm" action="https://formsubmit.co/Julian.surla@gmail.com" method="POST"><input type="hidden" name="_subject" value="New enquiry - Surla Sports Management"><input type="hidden" name="_template" value="table"><div class="field-row"><label>FIRST NAME<input name="first_name" autocomplete="given-name" required></label><label>LAST NAME<input name="last_name" autocomplete="family-name" required></label></div><label>EMAIL ADDRESS<input type="email" name="email" autocomplete="email" required></label><label>PHONE NUMBER <span class="optional">(OPTIONAL)</span><input type="tel" name="phone" autocomplete="tel"></label><label>ENQUIRY TYPE<select name="enquiry_type" required><option value="" disabled selected>Select one</option><option>Athlete</option><option>Club</option><option>Partner</option><option>Other</option></select></label><label>MESSAGE<textarea name="message" rows="5" required></textarea></label><button class="submit-button" type="submit">SEND ENQUIRY <span>↗</span></button></form></div></main>
 
-<main>
-    <section class="contact-page">
+<footer class="footer">
+  <a class="footer-mark" href="index.html" aria-label="Surla Sports Management">
+    <img
+      src="images/ssm-logo.webp"
+      alt="SSM"
+      style="width: 65px; height: 65px; object-fit: contain; display: block;"
+    >
+  </a>
 
-        <div class="ambient-light"></div>
-        <div class="light-beam"></div>
-        <div class="floor-glow"></div>
+  <span>INDEPENDENT BASKETBALL REPRESENTATION</span>
 
-        <div class="contact-layout">
-
-            <div class="contact-intro">
-
-                <div class="eyebrow">
-                    <span></span>
-                    GET IN TOUCH
-                </div>
-
-                <h1>CONTACT<br><em>SURLA.</em></h1>
-
-                <p class="intro-text">
-                    Whether you're an athlete, club or industry professional,
-                    we're here to talk opportunities, representation
-                    and the next step.
-                </p>
-
-                <div class="contact-categories">
-
-                    <div class="category">
-                        <span class="category-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M5 19L19 5M7 5H19V17"/>
-                            </svg>
-                        </span>
-                        <div>
-                            <h3>ATHLETES</h3>
-                            <p>Representation and career guidance.</p>
-                        </div>
-                    </div>
-
-                    <div class="category">
-                        <span class="category-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M12 3L21 12L12 21L3 12Z"/>
-                            </svg>
-                        </span>
-                        <div>
-                            <h3>CLUBS</h3>
-                            <p>Player opportunities and collaboration.</p>
-                        </div>
-                    </div>
-
-                    <div class="category">
-                        <span class="category-icon" aria-hidden="true">
-                            <svg viewBox="0 0 24 24">
-                                <path d="M12 4V20M4 12H20"/>
-                            </svg>
-                        </span>
-                        <div>
-                            <h3>PARTNERS</h3>
-                            <p>Strategic projects and long-term relationships.</p>
-                        </div>
-                    </div>
-
-                </div>
-
-                <div class="direct-email">
-                    <span>DIRECT ENQUIRIES</span>
-                    <a href="mailto:Julian.surla@gmail.com">
-                        Julian.surla@gmail.com
-                        <svg class="interface-arrow" viewBox="0 0 24 24" aria-hidden="true">
-                            <path d="M5 19L19 5M7 5H19V17"/>
-                        </svg>
-                    </a>
-                </div>
-
-            </div>
-
-            <div class="form-panel" id="contact-form">
-
-                <div class="form-heading">
-                    <span class="form-number">01 / CONTACT</span>
-                    <h2>SEND A MESSAGE</h2>
-                    <p>Tell us a little about yourself.</p>
-                </div>
-
-                <form id="contactForm"
-                    action="https://formsubmit.co/Julian.surla@gmail.com"
-                    method="POST">
-
-                    <input type="hidden" name="_subject" value="New enquiry - Surla Sports Management">
-                    <input type="hidden" name="_template" value="table">
-
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="firstName">FIRST NAME *</label>
-                            <input type="text" id="firstName" name="First name" placeholder="Your first name" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="lastName">LAST NAME *</label>
-                            <input type="text" id="lastName" name="Last name" placeholder="Your last name" required>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="email">EMAIL ADDRESS *</label>
-                        <input type="email" id="email" name="Email" placeholder="Your email address" required>
-                    </div>
-
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="phone">PHONE NUMBER</label>
-                            <input type="tel" id="phone" name="Phone" placeholder="+46 ...">
-                        </div>
-
-                        <div class="form-group">
-                            <label for="role">I AM CONTACTING AS *</label>
-                            <select id="role" name="Enquiry type" required>
-                                <option value="" disabled selected>Select an option</option>
-                                <option value="Athlete">Athlete</option>
-                                <option value="Club">Club</option>
-                                <option value="Partner">Partner</option>
-                                <option value="Other">Other</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="message">YOUR MESSAGE *</label>
-                        <textarea id="message" name="Message" placeholder="Tell us about yourself and what you're looking for..." required></textarea>
-                    </div>
-
-                    <div class="form-footer">
-                        <p>
-                            Your information will only be used
-                            to respond to your enquiry.
-                        </p>
-
-                        <button type="submit" class="submit-button">
-                            SEND MESSAGE
-                            <svg class="interface-arrow" viewBox="0 0 24 24" aria-hidden="true">
-                                <path d="M5 19L19 5M7 5H19V17"/>
-                            </svg>
-                        </button>
-                    </div>
-
-                </form>
-
-            </div>
-
-        </div>
-
-        <div class="page-bottom">
-            <span>INDEPENDENT THINKING. LONG-TERM VISION.</span>
-            <span>SURLA SPORTS MANAGEMENT / CONTACT</span>
-        </div>
-
-    </section>
-</main>
-
-<footer class="site-footer">
-    <a class="brand" href="index.html">
-        <img src="images/logo.png" alt="Surla logo">
-        <span>SURLA <b>SPORTS MANAGEMENT</b></span>
-    </a>
-
-    <p>INDEPENDENT BASKETBALL REPRESENTATION</p>
-    <span>© <span id="year"></span> SURLA SPORTS MANAGEMENT.</span>
+  <span>
+    © <b class="year"></b> SURLA SPORTS MANAGEMENT
+  </span>
 </footer>
-
-<script src="js/gsap.min.js"></script>
-<script src="js/ScrollTrigger.min.js"></script>
-<script src="https://unpkg.com/lenis@1.3.17/dist/lenis.min.js"></script>
-<script src="contact.js"></script>
-
-</body>
-</html>
