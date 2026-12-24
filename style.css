@@ -1,4 +1,3 @@
-
 * {
     box-sizing: border-box;
 }
@@ -39,11 +38,10 @@ button {
 ========================================= */
 
 .intro {
-    position: fixed;
+    position: relative;
     inset: 0;
     z-index: 20;
-    background:
-        radial-gradient(ellipse at 50% 48%, #151515 0%, #050505 43%, #000 78%);
+    background: radial-gradient(ellipse at 50% 48%, #151515 0%, #050505 43%, #000 78%);
     display: grid;
     place-items: center;
     overflow: hidden;
@@ -52,26 +50,21 @@ button {
     isolation: isolate;
 }
 
-/* Moving atmospheric spotlight */
-
 .intro::before {
     content: "";
     position: absolute;
     inset: -50%;
     z-index: -2;
     pointer-events: none;
-    background:
-        radial-gradient(
-            ellipse at 50% 50%,
-            rgba(255,255,255,.16) 0%,
-            rgba(255,255,255,.055) 19%,
-            rgba(255,255,255,.012) 38%,
-            transparent 58%
-        );
+    background: radial-gradient(
+        ellipse at 50% 50%,
+        rgba(255,255,255,.16) 0%,
+        rgba(255,255,255,.055) 19%,
+        rgba(255,255,255,.012) 38%,
+        transparent 58%
+    );
     animation: spotlightMove 9s ease-in-out infinite alternate;
 }
-
-/* Expanding concentric rings */
 
 .intro::after {
     content: "";
@@ -108,8 +101,6 @@ button {
                logoFloat 7s ease-in-out 2.5s infinite;
 }
 
-/* Large glowing halo */
-
 .intro-mark::before {
     content: "";
     position: absolute;
@@ -128,8 +119,6 @@ button {
     animation: haloAppear 2.5s ease-out .5s forwards,
                haloPulse 5s ease-in-out 3s infinite;
 }
-
-/* Bright moving reflection */
 
 .intro-mark::after {
     content: "";
@@ -164,8 +153,6 @@ button {
         drop-shadow(0 0 75px rgba(255,255,255,.09));
 }
 
-/* Grain texture */
-
 .intro-grain {
     position: absolute;
     inset: -50%;
@@ -176,8 +163,6 @@ button {
     animation: grainMove .25s steps(2) infinite;
 }
 
-/* Small moving light streaks */
-
 .intro-line {
     position: absolute;
     left: -30%;
@@ -186,18 +171,11 @@ button {
     height: 1px;
     z-index: 1;
     pointer-events: none;
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(255,255,255,.22),
-        transparent
-    );
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.22), transparent);
     transform: rotate(-12deg);
     opacity: 0;
     animation: streakPass 5s ease-in-out 2s infinite;
 }
-
-/* Bottom information */
 
 .intro-bottom {
     position: absolute;
@@ -348,12 +326,13 @@ button {
 ========================================= */
 
 .site-header {
-    position: absolute;
-    z-index: 10;
+    position: sticky;
+    z-index: 30;
     top: 0;
     left: 0;
     width: 100%;
     height: 88px;
+    margin-bottom: -88px;
     padding: 0 5vw;
     display: flex;
     align-items: center;
@@ -361,16 +340,14 @@ button {
     border-bottom: 1px solid transparent;
 }
 
-.wordmark,
-.footer-mark {
+.wordmark {
     font-family: var(--display);
     font-weight: 800;
     font-size: 22px;
     letter-spacing: -.08em;
 }
 
-.wordmark span,
-.footer-mark span {
+.wordmark span {
     color: #777;
     padding: 0 2px;
 }
@@ -415,10 +392,11 @@ button {
     position: relative;
     min-height: 100vh;
     min-height: 100svh;
+    margin-top: -88px;
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     overflow: hidden;
-    padding: 0 5vw 8vh;
+    padding: 88px 5vw 0;
 }
 
 .hero-image {
@@ -442,7 +420,8 @@ button {
     position: relative;
     z-index: 1;
     width: 100%;
-    padding-top: 120px;
+    padding-top: 0;
+    transform: translateY(-2vh);
 }
 
 .eyebrow {
@@ -523,14 +502,14 @@ button {
 ========================================= */
 
 .section-pad {
-    padding: 150px 9vw;
+    padding: 125px 8vw;
 }
 
 .intro-statement,
 .services {
     display: grid;
-    grid-template-columns: 1fr 2.2fr;
-    gap: 8vw;
+    grid-template-columns: 0.65fr 3.35fr;
+    gap: 5vw;
 }
 
 .section-label {
@@ -577,8 +556,9 @@ button {
 
 .services-main {
     display: grid;
-    grid-template-columns: 1fr 1.1fr;
-    gap: 8vw;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.2fr);
+    gap: 5vw;
+    align-items: start;
 }
 
 .services-heading h2 {
@@ -700,23 +680,99 @@ button {
 ========================================= */
 
 .footer {
-    min-height: 100px;
+    min-height: 110px;
+    padding: 20px 5.5vw;
     border-top: 1px solid var(--line);
-    padding: 25px 5vw;
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     align-items: center;
-    justify-content: space-between;
     gap: 20px;
 }
 
-.footer > span {
-    font-size: 8px;
-    letter-spacing: .16em;
-    color: #777;
+.footer-mark {
+    justify-self: start;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
 }
 
-.reveal {
-    will-change: transform, opacity;
+.footer-mark img {
+    display: block;
+    width: 65px;
+    height: 65px;
+    max-width: 65px;
+    max-height: 65px;
+    object-fit: contain;
+}
+
+.footer-description {
+    display: block;
+    justify-self: center;
+    text-align: center;
+    white-space: nowrap;
+    font-family: var(--font);
+    font-size: 9px;
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: 1.5px;
+    color: #858585;
+    text-transform: uppercase;
+}
+
+/* FOOTER SOCIAL ICONS - FINAL FIX */
+
+.footer-socials {
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 14px;
+    position: relative;
+    z-index: 10;
+}
+
+.footer-socials a {
+    width: 40px !important;
+    height: 40px !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 50%;
+    color: #ffffff !important;
+    background: transparent;
+    text-decoration: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    font-family: Arial, sans-serif;
+    transition: all 0.3s ease;
+}
+
+.linkedin-icon {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.instagram-icon {
+    font-size: 27px;
+    font-weight: 300;
+    line-height: 1;
+}
+
+.footer-socials a:hover {
+    color: #000000 !important;
+    background: #ffffff;
+    border-color: #ffffff;
+    transform: translateY(-3px);
+}
+
+@media (max-width: 760px) {
+    .footer-socials {
+        justify-content: flex-end;
+    }
 }
 
 /* =========================================
@@ -727,6 +783,7 @@ button {
 
     .site-header {
         height: 70px;
+        margin-bottom: -70px;
         padding: 0 6vw;
     }
 
@@ -811,8 +868,15 @@ button {
     }
 
     .hero {
-        padding: 0 6vw 8vh;
+        align-items: center;
+        margin-top: -70px;
+        padding: 70px 6vw 0;
         min-height: 92svh;
+    }
+
+    .hero-content {
+        padding-top: 0;
+        transform: translateY(-2vh);
     }
 
     .hero-title {
@@ -884,21 +948,6 @@ button {
         font-size: clamp(70px,17vw,120px);
     }
 
-    .footer {
-        padding: 25px 6vw;
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 13px;
-    }
-
-    .footer-mark {
-        font-size: 20px;
-    }
-
-    .footer > span {
-        font-size: 7px;
-    }
-
     .hero-image {
         background-position: 58% center;
     }
@@ -940,6 +989,10 @@ button {
     }
 }
 
+/* =========================================
+   HEADER LOGO
+========================================= */
+
 .site-logo {
     display: flex;
     align-items: center;
@@ -956,6 +1009,10 @@ button {
     object-fit: contain;
 }
 
+/* =========================================
+   MOBILE LOGO
+========================================= */
+
 @media (max-width: 760px) {
     .site-logo {
         width: 48px;
@@ -963,3 +1020,459 @@ button {
     }
 }
 
+/* =========================================
+   FOOTER - MOBILE
+========================================= */
+
+@media (max-width: 760px) {
+    .footer {
+        min-height: auto;
+        padding: 24px 6vw;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto auto;
+        row-gap: 18px;
+    }
+
+    .footer-mark {
+        grid-column: 1;
+        grid-row: 1;
+        width: 52px;
+        height: 52px;
+    }
+
+    .footer-mark img {
+        width: 52px;
+        height: 52px;
+        max-width: 52px;
+        max-height: 52px;
+    }
+
+    .footer-socials {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
+    }
+
+    .footer-description {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        justify-self: center;
+        white-space: normal;
+        font-size: 8px;
+        letter-spacing: 1.2px;
+    }
+}
+/* FIX LINKEDIN AND INSTAGRAM ICONS */
+
+.footer-socials a {
+    color: #858585;
+}
+
+.footer-socials svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+    overflow: visible;
+}
+
+/* LinkedIn */
+.footer-socials a:first-child svg {
+    fill: currentColor;
+    stroke: none;
+}
+
+/* Instagram */
+.footer-socials a:last-child svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.footer-socials a:last-child svg .instagram-dot {
+    fill: currentColor;
+    stroke: none;
+}
+
+.footer-socials a:hover {
+    color: #fff;
+}
+
+/* =====================================================
+   SURLA — IMAGE-FREE MAIN PAGE / GRAPHIC REDESIGN
+   Keep all existing HTML text and content.
+===================================================== */
+
+:root {
+    --bg: #080808;
+    --panel: #101010;
+    --text: #f4f4f4;
+    --muted: #888888;
+    --line: rgba(255,255,255,.13);
+    --accent: #c9a96e;
+}
+
+/* GLOBAL */
+
+html {
+    background: var(--bg);
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+}
+
+section {
+    position: relative;
+    isolation: isolate;
+}
+
+.section-pad {
+    position: relative;
+    overflow: hidden;
+}
+
+/* REMOVE PHOTOGRAPHS AFTER THE INTRO */
+
+.hero-image,
+.approach-photo,
+.approach-visual,
+.approach-logo-reveal,
+.approach-image-content,
+.approach-overlay {
+    display: none !important;
+}
+
+.hero {
+    background:
+        radial-gradient(
+            ellipse at 78% 45%,
+            rgba(255,255,255,.055),
+            transparent 38%
+        ),
+        linear-gradient(135deg, #101010, #050505 70%);
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: .5;
+    background-image:
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: 85px 85px;
+    mask-image: linear-gradient(90deg, transparent, black);
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 520px;
+    height: 520px;
+    right: -180px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 55px rgba(255,255,255,.018),
+        0 0 0 110px rgba(255,255,255,.012);
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+/* TYPOGRAPHY */
+
+.hero h1,
+.statement-copy h2,
+.services-heading h2,
+.approach-copy h2,
+.closing h2 {
+    color: #f5f5f5;
+    text-transform: uppercase;
+    letter-spacing: -.075em;
+}
+
+.eyebrow,
+.section-label,
+.hero-index {
+    color: var(--accent);
+    letter-spacing: .22em;
+    font-size: 9px;
+}
+
+/* SECTION DIVIDERS */
+
+.section-pad {
+    border-top: 1px solid var(--line);
+}
+
+.section-pad::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 7%;
+    width: 55px;
+    height: 1px;
+    background: var(--accent);
+}
+
+/* INTRO STATEMENT */
+
+.intro-statement {
+    position: relative;
+}
+
+.intro-statement::after {
+    content: "SSM";
+    position: absolute;
+    right: -3%;
+    bottom: -16%;
+    font-size: clamp(150px, 24vw, 360px);
+    font-weight: 800;
+    letter-spacing: -.12em;
+    line-height: .8;
+    color: rgba(255,255,255,.025);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.statement-copy,
+.intro-copy {
+    position: relative;
+    z-index: 1;
+}
+
+/* SERVICES — REFINED GRID */
+
+.services {
+    position: relative;
+    background:
+        linear-gradient(180deg, #090909, #101010);
+}
+
+.services-main {
+    border-top: 1px solid var(--line);
+}
+
+.service-item {
+    position: relative;
+    padding: 25px 20px 25px 0;
+    border-bottom: 1px solid var(--line);
+    transition: padding .35s ease, background .35s ease;
+}
+
+.service-item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 0;
+    height: 1px;
+    background: var(--accent);
+    transition: width .4s ease;
+}
+
+.service-item:hover::before {
+    width: 100%;
+}
+
+.service-item:hover {
+    padding-left: 12px;
+}
+
+.service-item h3 {
+    color: #f4f4f4;
+}
+
+.service-item p {
+    color: var(--muted);
+}
+
+/* APPROACH — TYPOGRAPHY AND GEOMETRY ONLY */
+
+.approach {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            circle at 90% 15%,
+            rgba(255,255,255,.045),
+            transparent 35%
+        ),
+        #0b0b0b;
+}
+
+.approach::before {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    right: -170px;
+    top: 15%;
+    border: 1px solid rgba(255,255,255,.10);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 45px rgba(255,255,255,.018),
+        0 0 0 90px rgba(255,255,255,.012);
+    pointer-events: none;
+}
+
+.approach-content {
+    position: relative;
+    z-index: 1;
+    display: block;
+    min-height: auto;
+}
+
+.approach-copy {
+    max-width: 850px;
+}
+
+/* CLOSING SECTION */
+
+.closing {
+    position: relative;
+    overflow: hidden;
+    background: #080808;
+}
+
+.closing::before {
+    content: "";
+    position: absolute;
+    inset: 12% 7%;
+    border: 1px solid rgba(255,255,255,.09);
+    pointer-events: none;
+}
+
+.closing h2 {
+    position: relative;
+    z-index: 1;
+}
+
+.text-link {
+    color: #f5f5f5;
+    border-color: var(--accent);
+    transition: color .3s ease;
+}
+
+.text-link:hover {
+    color: var(--accent);
+}
+
+/* BUTTONS AND LINKS */
+
+a,
+button {
+    transition:
+        color .3s ease,
+        border-color .3s ease,
+        background .3s ease,
+        transform .3s ease;
+}
+
+.nav-contact {
+    border: 1px solid rgba(255,255,255,.3);
+}
+
+.nav-contact:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* FOOTER */
+
+.footer {
+    background: #050505;
+    border-top: 1px solid var(--line);
+}
+
+/* SERVICES — TABLET / DESKTOP BALANCE */
+
+@media (min-width: 761px) and (max-width: 1100px) {
+    .services {
+        grid-template-columns: 0.5fr 3.5fr;
+        gap: 4vw;
+    }
+
+    .services-main {
+        grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+        gap: 3.5vw;
+    }
+
+    .services-heading h2 {
+        font-size: clamp(40px, 5vw, 62px);
+    }
+
+    .service-item {
+        grid-template-columns: 28px minmax(0, 1fr) 16px;
+        gap: 10px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 800px) {
+
+    .hero::after {
+        width: 300px;
+        height: 300px;
+        right: -170px;
+    }
+
+    .hero::before {
+        background-size: 55px 55px;
+    }
+
+    .intro-statement::after {
+        font-size: 45vw;
+        right: -5%;
+        bottom: -5%;
+    }
+
+    .approach::before {
+        width: 250px;
+        height: 250px;
+        right: -150px;
+    }
+
+    .closing::before {
+        inset: 6% 5%;
+    }
+
+    .service-item:hover {
+        padding-left: 0;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: .01ms !important;
+    }
+}
+/* Keep headline aligned to the left */
+.services-main {
+    grid-template-columns: 0.65fr 1.2fr 1.5fr !important;
+    gap: 55px !important;
+    justify-items: start !important;
+}
+
+.services-main h2,
+.services-title {
+    text-align: left !important;
+    justify-self: start !important;
+    margin-left: 0 !important;
+}
