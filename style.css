@@ -1280,3 +1280,109 @@ button {
     letter-spacing: .09em;
   }
 }
+
+
+/* SURLA FOOTER SOCIAL LINKS */
+.footer-socials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex: 0 0 auto;
+}
+.footer-socials a {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255,255,255,.28);
+  border-radius: 50%;
+  color: #f4f4f2;
+  background: transparent;
+  text-decoration: none;
+  transition: background .25s ease, color .25s ease, border-color .25s ease;
+}
+.footer-socials a:hover {
+  background: #f4f4f2;
+  color: #050505;
+  border-color: #f4f4f2;
+}
+.linkedin-icon {
+  font-family: Arial, sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1;
+}
+.instagram-icon svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.instagram-icon svg .instagram-dot {
+  fill: currentColor;
+  stroke: none;
+}
+@media (max-width: 760px) {
+  .footer-socials {
+    order: 2;
+    margin: 2px auto 4px;
+    justify-content: center;
+    width: 100%;
+    gap: 14px;
+  }
+  .footer-socials a {
+    width: 40px;
+    height: 40px;
+  }
+}
+/* FIX: KEEP SSM LOGO VISIBLE IN FOOTER */
+
+.footer .footer-mark {
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-start;
+    visibility: visible !important;
+    opacity: 1 !important;
+    color: #ffffff !important;
+    width: 65px;
+    height: 65px;
+    min-width: 65px;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 5;
+    text-decoration: none;
+}
+
+/* If the logo is an image */
+.footer .footer-mark img {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 65px !important;
+    height: 65px !important;
+    max-width: 65px !important;
+    max-height: 65px !important;
+    object-fit: contain;
+}
+
+/* If the logo is written as text */
+.footer .footer-mark span {
+    color: #c9a96e;
+}
+
+/* Mobile */
+@media (max-width: 760px) {
+    .footer .footer-mark {
+        grid-column: 1;
+        grid-row: 1;
+        justify-self: start;
+        display: flex !important;
+    }
+}
