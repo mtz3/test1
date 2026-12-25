@@ -1409,3 +1409,226 @@ button {
         pointer-events: none !important;
     }
 }
+/* =========================================
+   SURLA — TIGHTER DESKTOP LAYOUT
+========================================= */
+
+/* Reduce excessive section spacing */
+.section-pad {
+    padding: 105px 7vw;
+}
+
+/* Better proportions for the main sections */
+.intro-statement,
+.services {
+    grid-template-columns: 0.65fr 2fr;
+    gap: 5vw;
+}
+
+/* SERVICES — exactly two content columns */
+.services-main {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr) !important;
+    gap: clamp(30px, 5vw, 75px) !important;
+    justify-items: stretch !important;
+}
+
+/* Keep service heading aligned left */
+.services-main h2 {
+    text-align: left !important;
+    margin-left: 0 !important;
+}
+
+/* More compact service rows */
+.service-item {
+    padding-top: 21px;
+    padding-bottom: 21px;
+}
+
+/* Remove unnecessary fixed height */
+.approach {
+    min-height: 0;
+}
+
+.approach-content {
+    min-height: 0;
+    padding-top: 115px;
+    padding-bottom: 115px;
+}
+
+/* Tighter closing section */
+.closing {
+    padding-top: 110px;
+    padding-bottom: 110px;
+}
+
+.closing h2 {
+    margin: 25px 0;
+}
+
+/* MOBILE — preserve a comfortable layout */
+@media (max-width: 760px) {
+
+    .section-pad {
+        padding: 75px 7vw;
+    }
+
+    .intro-statement,
+    .services {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .services-main {
+        grid-template-columns: 1fr !important;
+        gap: 30px !important;
+    }
+
+    .approach-content {
+        padding-top: 75px;
+        padding-bottom: 75px;
+    }
+
+    .closing {
+        padding-top: 85px;
+        padding-bottom: 85px;
+    }
+}
+/* FIX CONTACT BUTTON IN DESKTOP NAVIGATION */
+
+.navigation {
+    align-items: center;
+}
+
+.navigation .nav-contact {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 18px;
+    height: 46px !important;
+    min-height: 46px !important;
+    padding: 0 20px !important;
+    line-height: 1 !important;
+    white-space: nowrap;
+    box-sizing: border-box;
+}
+
+.navigation .nav-contact .icon-arrow {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+@media (max-width: 760px) {
+    .navigation .nav-contact {
+        height: auto !important;
+        min-height: 0 !important;
+        padding: 0 !important;
+        border: 0 !important;
+    }
+}
+
+
+/* =========================================
+   SURLA — PRESENTATION SCROLL
+========================================= */
+
+html {
+    scroll-behavior: auto;
+    scroll-snap-type: y mandatory;
+    scroll-padding-top: 0;
+    overscroll-behavior-y: none;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+main > section {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+}
+
+/* Give each main content section a presentation-sized stage.
+   Sections can still grow if their content needs more room. */
+main > .hero,
+main > .intro-statement,
+main > .services,
+main > .approach,
+main > .closing {
+    min-height: 100svh;
+}
+
+/* Vertically balance the content in the informational sections. */
+.intro-statement,
+.services {
+    align-content: center;
+}
+
+.approach,
+.approach-content {
+    min-height: 100svh;
+}
+
+.approach-content {
+    align-content: center;
+}
+
+.closing {
+    min-height: 82svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/* Avoid snapping while the opening intro is covering the page. */
+html.intro-active,
+body.intro-active {
+    scroll-snap-type: none;
+}
+
+/* Mobile sections remain content-led; no forced clipping. */
+@media (max-width: 760px) {
+    html {
+        scroll-snap-type: y mandatory;
+    }
+
+    main > section {
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+    }
+
+    main > .hero {
+        min-height: 100svh;
+    }
+
+    main > .intro-statement,
+    main > .services,
+    main > .approach,
+    main > .closing {
+        min-height: 0;
+    }
+
+    .approach,
+    .approach-content {
+        min-height: 0;
+    }
+
+    .closing {
+        min-height: 72svh;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-snap-type: y proximity;
+    }
+}
+
+
+.footer { scroll-snap-align: start; scroll-snap-stop: always; }

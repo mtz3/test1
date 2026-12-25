@@ -1,11 +1,19 @@
-
+```javascript
 (() => {
     const ready = () => {
-        // Update copyright year
+
+        // =========================================
+        // COPYRIGHT YEAR
+        // =========================================
+
         const year = document.querySelector(".year");
         if (year) year.textContent = new Date().getFullYear();
 
-        // Mobile navigation
+
+        // =========================================
+        // MOBILE NAVIGATION
+        // =========================================
+
         const menu = document.querySelector(".menu-toggle");
         const nav = document.querySelector(".navigation");
 
@@ -28,14 +36,19 @@
             });
         }
 
-        // Intro
+
+        // =========================================
+        // INTRO SCREEN
+        // =========================================
+
         const intro = document.querySelector(".intro");
+
         const reducedMotion = window.matchMedia(
             "(prefers-reduced-motion: reduce)"
         ).matches;
 
         let leaving = false;
-        let touchStartY = 0;
+        let introTouchStartY = 0;
 
         function unlockPage() {
             document.body.classList.remove("intro-active");
@@ -54,8 +67,8 @@
         }
 
         function removeIntroListeners() {
-            window.removeEventListener("wheel", handleWheel);
-            window.removeEventListener("keydown", handleKeydown);
+            window.removeEventListener("wheel", handleIntroWheel);
+            window.removeEventListener("keydown", handleIntroKeydown);
         }
 
         function finishIntro() {
@@ -79,23 +92,23 @@
                     onComplete: finishIntro
                 });
 
-                // Fallback if animation fails
                 window.setTimeout(() => {
                     if (intro.isConnected) finishIntro();
                 }, 1600);
+
             } else {
                 finishIntro();
             }
         }
 
-        function handleWheel(event) {
+        function handleIntroWheel(event) {
             if (event.deltaY > 0) {
                 event.preventDefault();
                 revealSite();
             }
         }
 
-        function handleKeydown(event) {
+        function handleIntroKeydown(event) {
             if (["ArrowDown", "PageDown", " ", "Enter"].includes(event.key)) {
                 event.preventDefault();
                 revealSite();
@@ -132,6 +145,7 @@
                         delay: 0.5
                     }
                 );
+
             } else {
                 const mark = intro.querySelector(".intro-mark");
                 const bottom = intro.querySelector(".intro-bottom");
@@ -140,32 +154,124 @@
                 if (bottom) bottom.style.opacity = "1";
             }
 
-            window.addEventListener("wheel", handleWheel, {
+            window.addEventListener("wheel", handleIntroWheel, {
                 passive: false
             });
 
             intro.addEventListener("touchstart", event => {
-                touchStartY = event.touches[0].clientY;
+                introTouchStartY = event.touches[0].clientY;
             }, { passive: true });
 
             intro.addEventListener("touchmove", event => {
                 const currentY = event.touches[0].clientY;
 
-                if (touchStartY - currentY > 12) {
+                if (introTouchStartY - currentY > 12) {
                     event.preventDefault();
                     revealSite();
                 }
             }, { passive: false });
 
-            window.addEventListener("keydown", handleKeydown);
+            window.addEventListener("keydown", handleIntroKeydown);
         }
 
-        // Reveal animations
+
+        // =========================================
+        // PRESENTATION-STYLE SCROLLING
+        // =========================================
+
+        const sections = Array.from(
+            document.querySelectorAll("main > section")
+        );
+
+        const footer = document.querySelector(".footer");
+
+        if (footer) {
+            sections.push(footer);
+        }
+
+        let wheelLocked = false;
+        let wheelUnlockTimer = null;
+
+        function nearestSectionIndex() {
+            let closestIndex = 0;
+            let closestDistance = Infinity;
+
+            sections.forEach((section, index) => {
+                const distance = Math.abs(
+                    section.getBoundingClientRect().top
+                );
+
+                if (distance < closestDistance) {
+                    closestDistance = distance;
+                    closestIndex = index;
+                }
+            });
+
+            return closestIndex;
+        }
+
+        function moveOneSection(direction) {
+            if (wheelLocked || !sections.length) return;
+
+            const currentIndex = nearestSectionIndex();
+
+            const nextIndex = Math.max(
+                0,
+                Math.min(sections.length - 1, currentIndex + direction)
+            );
+
+            if (nextIndex === currentIndex) return;
+
+            wheelLocked = true;
+
+            const target = sections[nextIndex];
+
+            // FINAL SECTION: SHOW THE ENTIRE FOOTER
+            if (target === footer) {
+                window.scrollTo({
+                    top: document.documentElement.scrollHeight -
+                         window.innerHeight,
+                    behavior: reducedMotion ? "auto" : "smooth"
+                });
+            } else {
+                target.scrollIntoView({
+                    behavior: reducedMotion ? "auto" : "smooth",
+                    block: "start"
+                });
+            }
+
+            window.clearTimeout(wheelUnlockTimer);
+
+            wheelUnlockTimer = window.setTimeout(() => {
+                wheelLocked = false;
+            }, reducedMotion ? 150 : 1150);
+        }
+
+        function handleSectionWheel(event) {
+            if (intro && intro.isConnected) return;
+
+            if (Math.abs(event.deltaY) < 12) return;
+
+            event.preventDefault();
+
+            moveOneSection(event.deltaY > 0 ? 1 : -1);
+        }
+
+        window.addEventListener("wheel", handleSectionWheel, {
+            passive: false
+        });
+
+
+        // =========================================
+        // REVEAL ANIMATIONS
+        // =========================================
+
         if (typeof gsap === "undefined" || reducedMotion) {
             document.querySelectorAll(".reveal").forEach(element => {
                 element.style.opacity = "1";
                 element.style.transform = "none";
             });
+
             return;
         }
 
@@ -192,19 +298,27 @@
                 );
             });
 
-            if (document.querySelector(".hero-image") &&
-                document.querySelector(".hero")) {
-                gsap.to(".hero-image", {
+            const hero = document.querySelector(".hero");
+            const heroImage = document.querySelector(".hero-image");
+
+            if (hero && heroImage) {
+                gsap.to(heroImage, {
                     scale: 1,
                     scrollTrigger: {
-                        trigger: ".hero",
+                        trigger: hero,
                         start: "top top",
                         end: "bottom top",
                         scrub: 1
                     }
                 });
             }
+
+            window.addEventListener("load", () => {
+                ScrollTrigger.refresh();
+            });
         }
+
+        console.log("SURLA — presentation scrolling enabled.");
     };
 
     if (document.readyState === "loading") {
