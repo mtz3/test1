@@ -481,3 +481,540 @@ textarea {
         transition: none !important;
     }
 }
+/* =========================================
+   CONTACT FOOTER — SOCIAL MEDIA
+========================================= */
+
+.footer .footer-socials {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    position: relative;
+    z-index: 2;
+
+    pointer-events: auto;
+}
+
+/* SOCIAL BUTTONS */
+
+.footer .footer-socials a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+
+    padding: 0;
+    margin: 0;
+
+    border: 1px solid rgba(201, 169, 110, .45);
+    border-radius: 50%;
+
+    background: transparent;
+    color: #f4f4f2;
+
+    text-decoration: none;
+    cursor: pointer;
+    pointer-events: auto;
+
+    transition:
+        background-color .35s ease,
+        border-color .35s ease,
+        color .35s ease,
+        box-shadow .35s ease;
+}
+
+/* LINKEDIN */
+
+.footer .footer-socials .linkedin-icon {
+    font-family: Arial, sans-serif;
+    font-weight: 700;
+    font-size: 19px;
+    letter-spacing: -1px;
+    line-height: 1;
+}
+
+/* SVG ICONS */
+
+.footer .footer-socials svg {
+    display: block;
+
+    width: 21px;
+    height: 21px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    pointer-events: none;
+}
+
+/* INSTAGRAM */
+
+.footer .footer-socials .instagram-dot {
+    fill: currentColor;
+    stroke: none;
+}
+
+/* WHATSAPP */
+
+.footer .footer-socials .whatsapp-icon svg {
+    width: 23px;
+    height: 23px;
+    stroke-width: 1.6;
+}
+
+.footer .footer-socials .whatsapp-phone {
+    fill: currentColor;
+    stroke: none;
+}
+
+/* GOLD HOVER EFFECT */
+
+@media (hover: hover) {
+
+    .footer .footer-socials a:hover {
+        background-color: #c9a96e;
+        border-color: #c9a96e;
+        color: #050505;
+
+        box-shadow:
+            0 0 25px rgba(201, 169, 110, .2);
+    }
+
+}
+
+/* KEYBOARD NAVIGATION */
+
+.footer .footer-socials a:focus-visible {
+    outline: 2px solid #c9a96e;
+    outline-offset: 4px;
+}
+
+/* MOBILE */
+
+@media (max-width: 760px) {
+
+    .footer .footer-socials {
+        gap: 10px;
+    }
+
+    .footer .footer-socials a {
+        width: 40px !important;
+        height: 40px !important;
+        flex: 0 0 40px !important;
+    }
+
+    .footer .footer-socials a:active {
+        background-color: #c9a96e;
+        border-color: #c9a96e;
+        color: #050505;
+    }
+
+}
+
+/* SMALL PHONES */
+
+@media (max-width: 375px) {
+
+    .footer .footer-socials {
+        gap: 8px;
+    }
+
+    .footer .footer-socials a {
+        width: 38px !important;
+        height: 38px !important;
+        flex: 0 0 38px !important;
+    }
+
+}
+/* =========================================
+   SURLA — CONTACT PAGE GOLD DETAILS
+========================================= */
+
+:root {
+    --ssm-gold: #c9a96e;
+    --ssm-gold-light: #dfc79c;
+    --ssm-gold-soft: rgba(201, 169, 110, .45);
+    --ssm-gold-line: rgba(201, 169, 110, .22);
+}
+
+/* =========================================
+   CINEMATIC BACKGROUND
+========================================= */
+
+body {
+    background-color: #050505;
+
+    background-image:
+        radial-gradient(
+            ellipse 55% 40% at 90% 20%,
+            rgba(201, 169, 110, .11) 0%,
+            rgba(201, 169, 110, .045) 40%,
+            transparent 80%
+        ),
+
+        radial-gradient(
+            ellipse 50% 40% at 5% 75%,
+            rgba(201, 169, 110, .075) 0%,
+            rgba(201, 169, 110, .025) 45%,
+            transparent 80%
+        );
+
+    background-repeat: no-repeat;
+}
+
+/* =========================================
+   HEADER AND NAVIGATION
+========================================= */
+
+.site-header {
+    border-bottom-color: var(--ssm-gold-line);
+}
+
+.navigation a {
+    transition: color .35s ease;
+}
+
+.navigation a:hover {
+    color: var(--ssm-gold);
+}
+
+.navigation .nav-contact {
+    color: var(--ssm-gold);
+    border-color: var(--ssm-gold-soft);
+
+    transition:
+        background-color .35s ease,
+        border-color .35s ease,
+        color .35s ease;
+}
+
+@media (hover: hover) {
+
+    .navigation .nav-contact:hover {
+        background-color: var(--ssm-gold);
+        border-color: var(--ssm-gold);
+        color: #050505;
+    }
+
+}
+
+/* =========================================
+   CONTACT HEADING
+========================================= */
+
+.contact-top .eyebrow {
+    position: relative;
+    color: var(--ssm-gold);
+}
+
+.contact-top .eyebrow span {
+    color: var(--ssm-gold-light);
+}
+
+/* Small decorative gold line */
+
+.contact-top .eyebrow::before {
+    content: "";
+    position: absolute;
+
+    top: -16px;
+    left: 0;
+
+    width: 45px;
+    height: 1px;
+
+    background: var(--ssm-gold);
+    pointer-events: none;
+}
+
+/* Main heading */
+
+.contact-top h1 {
+    color: #f4f4f2;
+}
+
+.contact-top h1 .heading-accent {
+    color: #999;
+}
+
+/* Description */
+
+.contact-top .lead {
+    color: #aaa;
+}
+
+/* =========================================
+   CONTACT SECTION DIVIDER
+========================================= */
+
+.contact-grid {
+    border-top-color: var(--ssm-gold-soft);
+}
+
+/* =========================================
+   DIRECT CONTACT
+========================================= */
+
+.contact-details .eyebrow {
+    color: var(--ssm-gold);
+}
+
+.email-link {
+    color: #f4f4f2;
+    border-bottom-color: var(--ssm-gold-soft);
+
+    transition:
+        color .35s ease,
+        border-color .35s ease;
+}
+
+.email-link:hover {
+    color: var(--ssm-gold);
+    border-bottom-color: var(--ssm-gold);
+}
+
+/* Contact categories */
+
+.contact-categories {
+    color: #aaa;
+}
+
+.contact-categories span + span {
+    border-left-color: var(--ssm-gold-soft);
+}
+
+/* =========================================
+   CONTACT FORM
+========================================= */
+
+#contactForm label {
+    color: #aaa;
+    transition: color .3s ease;
+}
+
+#contactForm label:focus-within {
+    color: var(--ssm-gold);
+}
+
+#contactForm .optional {
+    color: #777;
+}
+
+#contactForm input,
+#contactForm select,
+#contactForm textarea {
+    border-bottom-color: rgba(201, 169, 110, .28);
+
+    transition:
+        border-color .35s ease,
+        box-shadow .35s ease;
+}
+
+/* Hover */
+
+@media (hover: hover) {
+
+    #contactForm input:hover,
+    #contactForm select:hover,
+    #contactForm textarea:hover {
+        border-bottom-color: rgba(201, 169, 110, .65);
+    }
+
+}
+
+/* When typing */
+
+#contactForm input:focus,
+#contactForm select:focus,
+#contactForm textarea:focus {
+    border-bottom-color: var(--ssm-gold);
+
+    box-shadow:
+        0 5px 12px -8px rgba(201, 169, 110, .6);
+}
+
+/* Dropdown */
+
+#contactForm select {
+    color: #aaa;
+}
+
+#contactForm select:valid {
+    color: #f4f4f2;
+}
+
+#contactForm select option {
+    background-color: #101010;
+    color: #f4f4f2;
+}
+
+/* =========================================
+   SEND ENQUIRY BUTTON
+========================================= */
+
+#contactForm .submit-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 190px;
+    min-height: 52px;
+
+    padding: 17px 30px;
+
+    border: 1px solid var(--ssm-gold-soft);
+    border-radius: 100px;
+
+    background-color: transparent;
+    color: var(--ssm-gold);
+
+    font-family: var(--font);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .17em;
+
+    cursor: pointer;
+
+    transition:
+        background-color .4s ease,
+        border-color .4s ease,
+        color .4s ease,
+        box-shadow .4s ease;
+}
+
+@media (hover: hover) {
+
+    #contactForm .submit-button:hover {
+        background-color: var(--ssm-gold);
+        border-color: var(--ssm-gold);
+        color: #050505;
+
+        box-shadow:
+            0 0 35px rgba(201, 169, 110, .18);
+    }
+
+}
+
+#contactForm .submit-button:active {
+    background-color: var(--ssm-gold);
+    border-color: var(--ssm-gold);
+    color: #050505;
+}
+
+#contactForm .submit-button:focus-visible {
+    outline: 2px solid var(--ssm-gold);
+    outline-offset: 5px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer {
+    border-top-color: var(--ssm-gold-line);
+}
+
+.footer .footer-socials a {
+    border-color: var(--ssm-gold-soft);
+}
+
+.footer .footer-socials a:hover {
+    background-color: var(--ssm-gold);
+    border-color: var(--ssm-gold);
+    color: #050505;
+
+    box-shadow:
+        0 0 25px rgba(201, 169, 110, .2);
+}
+
+/* =========================================
+   TEXT SELECTION
+========================================= */
+
+::selection {
+    background: #c9a96e;
+    color: #050505;
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 760px) {
+
+    body {
+        background-image:
+            radial-gradient(
+                ellipse 100% 28% at 100% 15%,
+                rgba(201, 169, 110, .11),
+                transparent 80%
+            ),
+
+            radial-gradient(
+                ellipse 100% 30% at 0% 65%,
+                rgba(201, 169, 110, .08),
+                transparent 80%
+            );
+    }
+
+    .menu-toggle span {
+        background-color: var(--ssm-gold);
+    }
+
+    .navigation {
+        border-bottom: 1px solid var(--ssm-gold-line);
+    }
+
+    .navigation .nav-contact {
+        color: var(--ssm-gold);
+    }
+
+    .contact-top .eyebrow::before {
+        width: 32px;
+        top: -13px;
+    }
+
+    .contact-details .eyebrow {
+        color: var(--ssm-gold);
+    }
+
+    #contactForm .submit-button {
+        width: 100%;
+        min-width: 0;
+        min-height: 56px;
+        margin-top: 8px;
+    }
+
+    #contactForm input,
+    #contactForm textarea,
+    #contactForm select {
+        font-size: 16px;
+    }
+
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .navigation a,
+    .email-link,
+    #contactForm input,
+    #contactForm select,
+    #contactForm textarea,
+    #contactForm .submit-button,
+    .footer-socials a {
+        transition: none;
+    }
+
+}

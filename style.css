@@ -2384,3 +2384,150 @@ body.home .closing > .text-link {
     }
 
 }
+/* FIX FOOTER SOCIAL LINKS */
+
+body.home .footer {
+    position: relative;
+    z-index: 20;
+    pointer-events: auto !important;
+}
+
+body.home .footer-socials {
+    position: relative;
+    z-index: 21;
+    pointer-events: auto !important;
+}
+
+body.home .footer-socials a {
+    position: relative;
+    z-index: 22;
+    pointer-events: auto !important;
+    cursor: pointer;
+}
+
+body.home .footer-socials a svg {
+    pointer-events: none;
+}
+
+body.home .footer::before,
+body.home .footer::after {
+    pointer-events: none;
+}
+/* =========================================
+   FOOTER SOCIALS — LINKEDIN / INSTAGRAM / WHATSAPP
+========================================= */
+
+.footer .footer-socials {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.footer .footer-socials a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+
+    border: 1px solid rgba(201, 169, 110, .45);
+    border-radius: 50%;
+
+    background: transparent;
+    color: #f4f4f2;
+
+    text-decoration: none;
+    cursor: pointer;
+    pointer-events: auto;
+
+    transition:
+        background-color .35s ease,
+        border-color .35s ease,
+        color .35s ease,
+        box-shadow .35s ease;
+}
+
+/* LinkedIn */
+
+.footer .footer-socials .linkedin-icon {
+    font-family: Arial, sans-serif;
+    font-weight: 700;
+    font-size: 19px;
+    letter-spacing: -1px;
+    line-height: 1;
+}
+
+/* Instagram and WhatsApp */
+
+.footer .footer-socials svg {
+    display: block;
+
+    width: 21px;
+    height: 21px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    pointer-events: none;
+}
+
+.footer .instagram-icon .instagram-dot {
+    fill: currentColor;
+    stroke: none;
+}
+
+/* WhatsApp */
+
+.footer .footer-socials .whatsapp-icon svg {
+    width: 23px;
+    height: 23px;
+    stroke-width: 1.6;
+}
+
+.footer .whatsapp-icon .whatsapp-phone {
+    fill: currentColor;
+    stroke: none;
+}
+
+/* Gold hover effect */
+
+@media (hover: hover) {
+
+    body.home .footer .footer-socials a:hover {
+        background: #c9a96e;
+        border-color: #c9a96e;
+        color: #050505;
+
+        box-shadow:
+            0 0 25px rgba(201, 169, 110, .2);
+    }
+
+}
+
+/* Mobile */
+
+@media (max-width: 760px) {
+
+    .footer .footer-socials {
+        gap: 10px;
+    }
+
+    .footer .footer-socials a {
+        width: 40px !important;
+        height: 40px !important;
+        flex: 0 0 40px !important;
+    }
+
+    .footer .footer-socials a:active {
+        background: #c9a96e;
+        border-color: #c9a96e;
+        color: #050505;
+    }
+
+}
