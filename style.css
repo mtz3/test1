@@ -1632,3 +1632,755 @@ body.intro-active {
 
 
 .footer { scroll-snap-align: start; scroll-snap-stop: always; }
+
+/* =========================================
+   INTRO SCREEN — FIXED OPENING OVERLAY
+========================================= */
+
+.intro {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    min-height: 100vh;
+    min-height: 100svh;
+    z-index: 9999 !important;
+    overflow: hidden;
+}
+
+/* Lock the page while the intro is showing */
+html.intro-active,
+body.intro-active {
+    overflow: hidden !important;
+    height: 100% !important;
+    overscroll-behavior: none;
+}
+
+/* Keep the intro above every other element */
+.intro {
+    pointer-events: auto;
+}
+
+/* Native scrolling on phones after entering the site */
+@media (max-width: 760px), (pointer: coarse) {
+    html,
+    body {
+        scroll-behavior: auto;
+    }
+}
+/* =========================================
+   LET'S MOVE FORWARD
+========================================= */
+
+main > .closing.section-pad {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: center;
+    align-items: center;
+
+    gap: clamp(24px, 5svh, 56px) 4vw;
+
+    width: 100%;
+    min-height: calc(100svh - 130px);
+
+    padding: clamp(64px, 10svh, 120px) 7vw;
+
+    background: #050505;
+}
+
+/* Small heading and horizontal line */
+
+.closing > .eyebrow {
+    grid-column: 1 / -1;
+
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    margin: 0;
+
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: .18em;
+    color: #aaa;
+}
+
+.closing > .eyebrow::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: rgba(255, 255, 255, .16);
+}
+
+/* Main typography */
+
+main .closing > h2 {
+    margin: 0;
+    padding: 0;
+
+    font-family: var(--display);
+    font-size: min(11.5vw, 19svh, 190px);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -.075em;
+
+    color: #f4f4f2;
+
+    text-align: left;
+    text-transform: none;
+}
+
+.closing > h2 em {
+    font-style: normal;
+    color: #969696;
+}
+
+/* Circular contact button */
+
+.closing > .text-link {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    justify-content: center;
+
+    width: clamp(180px, 19vw, 300px);
+    aspect-ratio: 1;
+
+    margin: 0;
+    padding: 0;
+    gap: 14px;
+
+    border: 1px solid rgba(201, 169, 110, .65);
+    border-radius: 50%;
+
+    background: transparent;
+    color: #f4f4f2;
+
+    font-family: var(--font);
+    font-size: clamp(9px, .8vw, 12px);
+    font-weight: 500;
+    letter-spacing: .12em;
+    text-align: center;
+    text-decoration: none;
+
+    transition:
+        background-color .45s ease,
+        border-color .45s ease,
+        color .45s ease;
+}
+
+/* Arrow */
+
+.closing .text-link .icon-arrow {
+    width: 48px;
+    height: 48px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    transition: transform .45s cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Desktop hover animation */
+
+@media (hover: hover) {
+
+    .closing > .text-link:hover {
+        background: #c9a96e;
+        border-color: #c9a96e;
+        color: #050505;
+    }
+
+    .closing > .text-link:hover .icon-arrow {
+        transform: translate(5px, -5px);
+    }
+
+}
+
+.closing > .text-link:focus-visible {
+    outline: 2px solid #c9a96e;
+    outline-offset: 6px;
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 760px) {
+
+    main > .closing.section-pad {
+        grid-template-columns: minmax(0, 1fr);
+
+        min-height: calc(100svh - 205px);
+
+        padding: 64px 7vw;
+        row-gap: 32px;
+
+        align-content: center;
+    }
+
+    .closing > .eyebrow {
+        width: 100%;
+        gap: 16px;
+
+        font-size: 9px;
+        letter-spacing: .16em;
+    }
+
+    main .closing > h2 {
+        width: 100%;
+        max-width: 100%;
+
+        margin: 0;
+
+        font-size: min(16vw, 100px);
+        font-weight: 500;
+        line-height: 1.02;
+        letter-spacing: -.075em;
+
+        text-align: left;
+    }
+
+    .closing > h2 em {
+        color: #969696;
+    }
+
+    /* Mobile contact button */
+
+    .closing > .text-link {
+        width: 100%;
+        max-width: 100%;
+        min-height: 56px;
+
+        aspect-ratio: auto;
+
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+
+        padding: 0 22px;
+        margin: 4px 0 0;
+
+        border: 1px solid rgba(201, 169, 110, .65);
+        border-radius: 100px;
+
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: .14em;
+    }
+
+    .closing .text-link .icon-arrow {
+        width: 26px;
+        height: 26px;
+        flex-shrink: 0;
+    }
+
+    .closing > .text-link:active {
+        background: #c9a96e;
+        color: #050505;
+    }
+
+}
+
+/* =========================================
+   SMALL PHONES
+========================================= */
+
+@media (max-width: 375px) {
+
+    main > .closing.section-pad {
+        padding: 50px 7vw;
+        row-gap: 26px;
+    }
+
+    .closing > .eyebrow {
+        font-size: 8px;
+        gap: 12px;
+    }
+
+    main .closing > h2 {
+        font-size: 15.5vw;
+    }
+
+    .closing > .text-link {
+        min-height: 52px;
+        padding: 0 18px;
+        font-size: 9px;
+    }
+
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .closing > .text-link,
+    .closing .text-link .icon-arrow {
+        transition: none;
+    }
+
+}
+/* =========================================
+   SURLA — PREMIUM GOLD DETAILS
+========================================= */
+
+body.home {
+    --ssm-gold: #c9a96e;
+    --ssm-gold-soft: rgba(201, 169, 110, .45);
+    --ssm-gold-line: rgba(201, 169, 110, .22);
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+body.home .navigation a {
+    transition: color .35s ease,
+                border-color .35s ease;
+}
+
+body.home .navigation a:hover {
+    color: var(--ssm-gold);
+}
+
+body.home .navigation .nav-contact {
+    border-color: var(--ssm-gold-soft);
+}
+
+body.home .nav-contact .icon-arrow {
+    color: var(--ssm-gold);
+    transition: transform .35s ease;
+}
+
+body.home .nav-contact:hover .icon-arrow {
+    transform: translate(3px, -3px);
+}
+
+/* =========================================
+   HERO
+========================================= */
+
+body.home .hero-content .eyebrow {
+    color: var(--ssm-gold);
+}
+
+body.home .hero-foot {
+    border-top-color: var(--ssm-gold-soft);
+}
+
+body.home .hero-foot .round-link {
+    border-color: var(--ssm-gold-soft);
+    color: var(--ssm-gold);
+}
+
+body.home .hero-foot .round-link:hover {
+    background: var(--ssm-gold);
+    border-color: var(--ssm-gold);
+    color: #050505;
+}
+
+body.home .hero-index {
+    color: var(--ssm-gold);
+}
+
+/* =========================================
+   SECTION NUMBERS
+========================================= */
+
+body.home main .section-label span:first-child {
+    color: var(--ssm-gold);
+    font-weight: 600;
+}
+
+body.home main .section-label span:last-child {
+    color: #aaa;
+}
+
+/* =========================================
+   SMALL GOLD DECORATIVE LINES
+========================================= */
+
+body.home .statement-copy .eyebrow,
+body.home .services-heading .eyebrow,
+body.home .approach-copy .eyebrow {
+    position: relative;
+    color: var(--ssm-gold);
+}
+
+body.home .statement-copy .eyebrow::before,
+body.home .services-heading .eyebrow::before,
+body.home .approach-copy .eyebrow::before {
+    content: "";
+    position: absolute;
+
+    top: -15px;
+    left: 0;
+
+    width: 42px;
+    height: 1px;
+
+    background: var(--ssm-gold);
+    pointer-events: none;
+}
+
+/* =========================================
+   WHAT WE DO
+========================================= */
+
+body.home .service-list {
+    border-top-color: var(--ssm-gold-soft);
+}
+
+body.home .service-item {
+    border-bottom-color: var(--ssm-gold-line);
+
+    transition:
+        border-color .4s ease,
+        background-color .4s ease;
+}
+
+body.home .service-item > span {
+    color: var(--ssm-gold);
+}
+
+body.home .service-item > b {
+    color: var(--ssm-gold);
+}
+
+body.home .service-item .icon-arrow {
+    stroke: var(--ssm-gold);
+    transition: transform .4s cubic-bezier(.22, 1, .36, 1);
+}
+
+body.home .service-item h3 {
+    transition: color .35s ease;
+}
+
+@media (hover: hover) {
+
+    body.home .service-item:hover {
+        border-bottom-color: var(--ssm-gold);
+        background-color: rgba(201, 169, 110, .025);
+    }
+
+    body.home .service-item:hover h3 {
+        color: var(--ssm-gold);
+    }
+
+    body.home .service-item:hover .icon-arrow {
+        transform: translate(4px, -4px);
+    }
+
+}
+
+/* =========================================
+   OUR APPROACH
+========================================= */
+
+body.home .approach-copy .eyebrow {
+    color: #d6ba87;
+}
+
+body.home .approach .section-label span:first-child {
+    color: #d6ba87;
+}
+
+/* =========================================
+   LET'S MOVE FORWARD
+========================================= */
+
+body.home .closing > .eyebrow {
+    color: var(--ssm-gold);
+}
+
+body.home .closing > .eyebrow::after {
+    background: linear-gradient(
+        90deg,
+        rgba(201, 169, 110, .75) 0%,
+        rgba(201, 169, 110, .30) 55%,
+        rgba(201, 169, 110, .05) 100%
+    );
+}
+
+body.home .closing > .text-link {
+    border-color: var(--ssm-gold-soft);
+}
+
+body.home .closing .text-link .icon-arrow {
+    color: var(--ssm-gold);
+    stroke: currentColor;
+}
+
+@media (hover: hover) {
+
+    body.home .closing > .text-link:hover {
+        background: var(--ssm-gold);
+        border-color: var(--ssm-gold);
+        color: #050505;
+    }
+
+    body.home .closing > .text-link:hover .icon-arrow {
+        color: #050505;
+    }
+
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+body.home .footer {
+    border-top-color: var(--ssm-gold-line);
+}
+
+body.home .footer-socials a {
+    border-color: var(--ssm-gold-soft);
+
+    transition:
+        background-color .35s ease,
+        border-color .35s ease,
+        color .35s ease;
+}
+
+body.home .footer-socials a:hover {
+    background: var(--ssm-gold);
+    border-color: var(--ssm-gold);
+    color: #050505;
+}
+
+/* =========================================
+   MOBILE DETAILS
+========================================= */
+
+@media (max-width: 760px) {
+
+    body.home .statement-copy .eyebrow::before,
+    body.home .services-heading .eyebrow::before,
+    body.home .approach-copy .eyebrow::before {
+        width: 30px;
+        top: -12px;
+    }
+
+    body.home .menu-toggle span {
+        background: var(--ssm-gold);
+    }
+
+    body.home .navigation .nav-contact {
+        color: var(--ssm-gold);
+    }
+
+    body.home .closing > .text-link:active {
+        background: var(--ssm-gold);
+        color: #050505;
+    }
+
+    body.home .closing > .text-link:active .icon-arrow {
+        color: #050505;
+    }
+
+}
+/* =========================================
+   REMOVE ALL HOMEPAGE ARROWS
+========================================= */
+
+/* SVG arrows */
+body.home .icon-arrow {
+    display: none !important;
+}
+
+/* Intro arrow */
+body.home .intro-bottom i {
+    display: none !important;
+}
+
+/* Service arrows */
+body.home .service-item > b {
+    display: none !important;
+}
+
+/* Remove empty arrow column */
+body.home .service-item {
+    grid-template-columns: 35px minmax(0, 1fr);
+}
+
+/* Remove hero arrow character */
+body.home .round-link {
+    font-size: 0 !important;
+}
+
+/* Replace hero arrow with a small gold dot */
+body.home .round-link::before {
+    content: "";
+    display: block;
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+    background: #c9a96e;
+
+    box-shadow: 0 0 14px rgba(201, 169, 110, .5);
+
+    transition: background .3s ease;
+}
+
+body.home .round-link:hover::before {
+    background: #050505;
+}
+
+/* Center contact button */
+body.home .navigation .nav-contact {
+    gap: 0 !important;
+    justify-content: center;
+}
+
+/* Center closing button */
+body.home .closing > .text-link {
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+    text-align: center;
+}
+
+/* =========================================
+   CINEMATIC BACKGROUND LIGHTING
+========================================= */
+
+/* WHO WE ARE */
+
+body.home .intro-statement {
+    background-color: #050505;
+
+    background-image:
+        radial-gradient(
+            ellipse 55% 75% at 92% 38%,
+            rgba(201, 169, 110, .105) 0%,
+            rgba(201, 169, 110, .045) 40%,
+            transparent 75%
+        ),
+
+        radial-gradient(
+            ellipse 40% 55% at 8% 85%,
+            rgba(201, 169, 110, .035) 0%,
+            transparent 75%
+        );
+}
+
+/* WHAT WE DO */
+
+body.home .services {
+    background-color: #050505;
+
+    background-image:
+        radial-gradient(
+            ellipse 55% 80% at 5% 48%,
+            rgba(201, 169, 110, .095) 0%,
+            rgba(201, 169, 110, .035) 45%,
+            transparent 75%
+        ),
+
+        radial-gradient(
+            ellipse 40% 65% at 95% 95%,
+            rgba(201, 169, 110, .04) 0%,
+            transparent 75%
+        );
+}
+
+/* LET'S MOVE FORWARD */
+
+body.home main > .closing.section-pad {
+    background-color: #050505;
+
+    background-image:
+        radial-gradient(
+            ellipse 48% 80% at 82% 50%,
+            rgba(201, 169, 110, .14) 0%,
+            rgba(201, 169, 110, .065) 35%,
+            rgba(201, 169, 110, .025) 55%,
+            transparent 78%
+        ),
+
+        radial-gradient(
+            ellipse 45% 60% at 15% 100%,
+            rgba(201, 169, 110, .045) 0%,
+            transparent 75%
+        );
+}
+
+/* =========================================
+   SUBTLE GOLD BUTTON GLOW
+========================================= */
+
+body.home .closing > .text-link {
+    box-shadow:
+        0 0 65px rgba(201, 169, 110, .055),
+        inset 0 0 45px rgba(201, 169, 110, .025);
+
+    transition:
+        background-color .45s ease,
+        border-color .45s ease,
+        color .45s ease,
+        box-shadow .45s ease;
+}
+
+@media (hover: hover) {
+
+    body.home .closing > .text-link:hover {
+        background-color: #c9a96e;
+        border-color: #c9a96e;
+        color: #050505;
+
+        box-shadow:
+            0 0 70px rgba(201, 169, 110, .2);
+    }
+
+}
+
+/* =========================================
+   MOBILE BACKGROUND LIGHTING
+========================================= */
+
+@media (max-width: 760px) {
+
+    body.home .service-item {
+        grid-template-columns: 25px minmax(0, 1fr);
+    }
+
+    body.home .intro-statement {
+        background-image:
+            radial-gradient(
+                ellipse 95% 65% at 100% 35%,
+                rgba(201, 169, 110, .105),
+                transparent 80%
+            );
+    }
+
+    body.home .services {
+        background-image:
+            radial-gradient(
+                ellipse 100% 55% at 0% 50%,
+                rgba(201, 169, 110, .09),
+                transparent 80%
+            );
+    }
+
+    body.home main > .closing.section-pad {
+        background-image:
+            radial-gradient(
+                ellipse 100% 70% at 85% 65%,
+                rgba(201, 169, 110, .13),
+                rgba(201, 169, 110, .045) 45%,
+                transparent 80%
+            );
+    }
+
+    body.home .closing > .text-link {
+        justify-content: center;
+        gap: 0;
+    }
+
+}
